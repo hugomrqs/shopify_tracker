@@ -79,7 +79,7 @@ def _slugify(value: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-")
 
 
-def _iter_all(collection_ref, page_size: int = 500):
+def _iter_all(collection_ref, page_size: int = 500, brands: list[str] | None = None):
     """Cursor-paginated equivalent of collection_ref.stream().
 
     A single unbounded .stream() over a collection this size (16k+ docs)
@@ -89,8 +89,19 @@ def _iter_all(collection_ref, page_size: int = 500):
     so it can't self-heal — every run failed on it. Reading in bounded
     pages ordered by document id keeps each individual query well under
     the timeout instead.
+
+    `brands`, when given, restricts to docs whose `brand` field is one of
+    these (used by `--brand`, e.g. to rescan/validate one brand at a time
+    before committing to a full-catalog rescan) — a single equality filter
+    plus `order_by("__name__")` needs no composite index (same pattern as
+    `crawler/products_v2.py`'s `active_ids()`).
     """
-    query = collection_ref.order_by("__name__").limit(page_size)
+    query = collection_ref
+    if brands:
+        from google.cloud.firestore import FieldFilter
+
+        query = query.where(filter=FieldFilter("brand", "in", brands))
+    query = query.order_by("__name__").limit(page_size)
     last_doc = None
     while True:
         page_query = query.start_after(last_doc) if last_doc is not None else query
@@ -224,7 +235,7 @@ def resolve(doc: dict, mapping: dict, fn4: dict, fn5: dict) -> tuple[dict, str]:
     return {"category": None, "category_mapping_status": "unmapped"}, "unmapped"
 
 
-def run(db, dry_run: bool = False, new_only: bool = False) -> None:
+def run(db, dry_run: bool = False, new_only: bool = False, brands: list[str] | None = None) -> None:
     """Resolve categories for products in the `products` (bronze) collection
     and publish qualifying ones to `products_normalized` (silver).
 
@@ -239,6 +250,11 @@ def run(db, dry_run: bool = False, new_only: bool = False) -> None:
     product from scratch — needed after editing a taxonomy dictionary or
     the FN4/FN5 codebook, so corrections retroactively reclassify products
     that were previously unmapped or mis-mapped.
+
+    `brands`, when given, restricts the rescan to these brands only — for
+    validating a dictionary/code change on one brand's real data before
+    committing to a full-catalog rescan (which overwrites every doc in
+    `products_normalized`, read by the live dashboard).
     """
     fn4, fn5 = load_fn4(), load_fn5()
     mapping_cache: dict[str, dict] = {}
@@ -250,9 +266,9 @@ def run(db, dry_run: bool = False, new_only: bool = False) -> None:
     raw_ref = db.collection("products")
     normalized_ref = db.collection("products_normalized")
 
-    existing_normalized_ids = {doc.id for doc in _iter_all(normalized_ref)}
+    existing_normalized_ids = {doc.id for doc in _iter_all(normalized_ref, brands=brands)}
 
-    for doc_snap in _iter_all(raw_ref):
+    for doc_snap in _iter_all(raw_ref, brands=brands):
         doc = doc_snap.to_dict()
         brand = doc.get("brand", "")
         if brand not in mapping_cache:
@@ -308,11 +324,16 @@ def main() -> None:
         action="store_true",
         help="only resolve products not yet in products_normalized (skip a full rescan)",
     )
+    parser.add_argument(
+        "--brand",
+        action="append",
+        help="only this brand (repeatable), as in crawler/shops.py — for validating a change on one brand before a full rescan",
+    )
     args = parser.parse_args()
 
     project_id = os.environ.get("GOOGLE_CLOUD_PROJECT")
     db = firestore_store.get_client(project_id)
-    run(db, dry_run=args.dry_run, new_only=args.new_only)
+    run(db, dry_run=args.dry_run, new_only=args.new_only, brands=args.brand)
 
 
 if __name__ == "__main__":
