@@ -1,0 +1,28 @@
+{
+  "_title_language": "en",
+  "FOOTWEAR": {
+    "generic": true,
+    "default": {
+      "fn4": "CHA"
+    }
+  },
+  "BAGS": {
+    "generic": true,
+    "default": {
+      "fn4": "SEM"
+    }
+  },
+  "BELTS": {
+    "fn4": "CEI"
+  },
+  "SLG": {
+    "generic": true,
+    "default": {
+      "fn4": "SEM",
+      "fn5": "PMA"
+    }
+  },
+  "RTW": {
+    "generic": true
+  }
+}

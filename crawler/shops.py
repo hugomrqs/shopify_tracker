@@ -61,6 +61,14 @@ Currency actually available per brand (checked, not assumed):
 - Musier Paris: GBP available via ?country=GB; no CHF — forcing
   country=CH still serves EUR.
 
+`secondary_orphans` (optional, default "ignore") decides what products_v2
+does with a product that only exists on a secondary market (no home-market
+match by id or handle): "ignore" drops it (counted in the run summary),
+"include" keeps it as its own reference, keyed on that market's own Shopify
+id (see crawler/products_v2.py). Only The Frankie Shop uses "include": its
+EU storefront (a separate Shopify instance) sells ~350 products the US home
+store doesn't — product owner decision, 2026-09-28.
+
 Soeur alone exposes ~40 market domains; we only track the ones actually
 asked for (FR/CH/UK) to avoid hammering the site for markets nobody looks
 at — add more here if needed, no code change required elsewhere.
@@ -138,6 +146,7 @@ SHOPS = [
             "https://eu.thefrankieshop.com/?country=GB&region=GB",
             "https://eu.thefrankieshop.com/?country=CH&region=CH",
         ],
+        "secondary_orphans": "include",
     },
     {
         "brand": "Staud",
@@ -213,6 +222,31 @@ SHOPS = [
             "https://byfar.com",
             "https://byfar.com/?country=GB",
             "https://byfar.com/?country=CH",
+        ],
+    },
+    {
+        "brand": "Lemaire",
+        "markets": [
+            "https://www.lemaire.fr",
+            "https://www.lemaire.fr/?country=US",
+            "https://www.lemaire.fr/?country=GB",
+            "https://www.lemaire.fr/?country=CH",
+        ],
+    },
+    {
+        "brand": "Margaux Lonnberg",
+        "markets": [
+            "https://margauxlonnberg.com",
+            "https://margauxlonnberg.com/en-us",
+            "https://margauxlonnberg.com/en-gb",
+        ],
+    },
+    {
+        "brand": "Laurence Bras",
+        "markets": [
+            "https://laurencebras.com",
+            "https://laurencebras.com/?country=GB",
+            "https://laurencebras.com/?country=CH",
         ],
     },
 ]

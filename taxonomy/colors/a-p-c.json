@@ -1,0 +1,66 @@
+{
+  "_doc": "A.P.C. has no color option and few color tags; titles often end with the model name ('le neige', 'Cabas Jardin'), so title words are only trusted anywhere-but-ambiguous. Handles end with '-<color code>-<fabric code>-<model>', e.g. 'jupe-anais-lzz-cohtf-f06514' (lzz = noir).  was learned from the A.P.C. products whose tags or title name the color (code kept when >= 2 products agree on the family at >= 75%), then display values hand-cleaned; extend it when new codes show up in the report.",
+  "rules": [
+    {
+      "type": "tag_word"
+    },
+    {
+      "type": "title_words",
+      "position": "any"
+    },
+    {
+      "type": "handle_words",
+      "position": "any"
+    },
+    {
+      "type": "handle_code",
+      "pattern": "-(?P<code>[a-z]{3})-[a-z0-9]{5}-[a-z]\\d{5}(?:-\\d+)?$",
+      "codes": {
+        "aab": "blanc",
+        "aac": "blanc cassé",
+        "aae": "gris",
+        "aag": "blanc",
+        "alj": "écru",
+        "baa": "beige",
+        "bac": "beige",
+        "bae": "taupe",
+        "caa": "marron",
+        "cab": "marron",
+        "cac": "marron",
+        "cad": "marron",
+        "cae": "marron",
+        "cav": "marron",
+        "caw": "marron",
+        "dar": "jaune",
+        "faa": "rose",
+        "fag": "rose framboise",
+        "gac": "bordeaux",
+        "gaf": "orange",
+        "haf": "violet",
+        "iaa": "bleu",
+        "iab": "bleu",
+        "iac": "indigo délavé",
+        "iaf": "bleu",
+        "iai": "bleu",
+        "iaj": "bleu marine",
+        "iak": "bleu marine",
+        "ial": "indigo délavé",
+        "jaa": "kaki",
+        "jac": "vert",
+        "kac": "vert amande",
+        "kaf": "vert foncé",
+        "kbd": "marron",
+        "laa": "gris",
+        "lab": "gris",
+        "lza": "noir",
+        "lze": "noir",
+        "lzz": "noir",
+        "pca": "marron chiné",
+        "plc": "gris anthracite",
+        "raa": "or",
+        "rab": "argent"
+      }
+    }
+  ],
+  "coverage_note": "Real gap, not only non-fashion items. Of the ~150 products without color: ~52 are home/culture (scented candles named after a scent, patchwork quilts, books, magazines); the other ~98 are fashion items whose title and tags name no color and whose handle color code (e.g. 'tiq', 'gae', 'saa', 'gau') isn't in the learned `codes` dictionary because no A.P.C. product with that code names its color. Fix = extend `codes` (a mapping of A.P.C. color codes, or reading the color from the product page) — not done in this ticket."
+}

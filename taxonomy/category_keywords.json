@@ -1,0 +1,390 @@
+{
+  "_doc": "Garment/accessory words -> FN4/FN5 (or out_of_scope), used by crawler/category_matching.py on the product *title* when the brand's product_type dictionary gives no final answer. Matching is on normalized words (accents/case/punctuation ignored, trailing plural S/X tolerated), multi-word phrases first. French titles lead with the garment ('Robe chemise X' -> robe), English ones end with it ('Shirt dress' -> dress): the first match wins when a `fr` word matched, else the last. `any` = both languages. Before matching, the color tail and English qualifiers are cut (see `cut_markers`), and `ignore_phrases` are removed ('short sleeve' is not shorts). `fallback_excluded_fn4`/`fn5`: codes the fuzzy title fallback may never propose — Soeur's internal packaging, store and printed-matter codes, which have no meaning for competitor fashion products (they produced 'Soie & Amber' -> PAPIER DE SOIE, CARTE POSTALE, TRAINING BOOK). Title language: brand setting `_title_language` in its taxonomy/mappings file, else detected (more French-only than English-only keywords, ties broken by French function words). A word may map to different targets per language (FR 'gilet' = cardigan, EN 'gilet' = sleeveless jacket; FR 'robe' = dress). `compatible_fn4_groups`: FN4 families of the same shelf (bottoms, outerwear, tops, dresses). When a brand dictionary/tag rule gives one FN4 and the title keyword gives a *different FN4 of the same group*, the title wins (a broad 'Pants' shelf holding an 'Auggie Short' -> SHO); across groups (dictionary CHA, title 'scarf') the dictionary wins.",
+  "cut_markers": [" - ", " | ", " – ", " — "],
+  "en_cut_words": ["in", "with", "x"],
+  "ignore_phrases": ["short sleeve", "short sleeved", "short sleeves", "long sleeve", "long sleeved", "long sleeves", "manches courtes", "manches longues", "sans manches", "col rond", "col v", "col montant"],
+  "keywords": [
+    {
+      "fn4": "ROB",
+      "fr": ["robe", "robe chemise", "robe pull"],
+      "en": ["dress", "gown", "sundress", "shirtdress", "slip dress", "maxi dress", "mini dress", "midi dress", "coverup dress", "cover up dress", "kaftan", "caftan"]
+    },
+    {
+      "fn4": "COM",
+      "fr": ["combinaison", "combi"],
+      "en": ["jumpsuit", "catsuit", "unitard", "onesie"]
+    },
+    {
+      "fn4": "COM",
+      "fn5": "CBP",
+      "fr": ["combipantalon", "combi pantalon"],
+      "en": ["boilersuit", "boiler suit"]
+    },
+    {
+      "fn4": "COM",
+      "fn5": "CBS",
+      "fr": ["combishort", "combi short"],
+      "en": ["romper", "playsuit"]
+    },
+    {
+      "fn4": "COM",
+      "fn5": "SAL",
+      "fr": ["salopette"],
+      "en": ["overalls", "dungarees"]
+    },
+    {
+      "fn4": "JUP",
+      "fr": ["jupe", "mini jupe", "minijupe", "jupe culotte"],
+      "en": ["skirt", "skort", "sarong", "miniskirt", "denim skirt"]
+    },
+    {
+      "fn4": "PAN",
+      "fr": ["pantalon", "chino", "fuseau", "sarouel", "pantacourt"],
+      "en": ["pants", "pant", "trousers", "trouser", "chinos", "chino", "track pants", "cargo pants", "flares", "slacks"]
+    },
+    {
+      "fn4": "PAN",
+      "fn5": "JOG",
+      "fr": ["jogging", "jogger"],
+      "en": ["joggers", "jogger", "sweatpants", "sweatpant", "track pant"]
+    },
+    {
+      "fn4": "PAN",
+      "fn5": "LEG",
+      "fr": ["legging", "leggings"],
+      "en": ["leggings", "legging"]
+    },
+    {
+      "fn4": "JEA",
+      "fr": ["jean", "jeans"],
+      "en": ["jeans", "jean", "5 pocket", "5pkt", "denim pants", "denim pant", "denim trousers"]
+    },
+    {
+      "fn4": "SHO",
+      "fr": ["short", "shorts"],
+      "en": ["shorts", "short", "boxer shorts", "hot pants", "culottes", "denim shorts", "shorts denim"]
+    },
+    {
+      "fn4": "SHO",
+      "fn5": "BER",
+      "fr": ["bermuda"],
+      "en": ["bermuda", "bermudas", "bermuda shorts"]
+    },
+    {
+      "fn4": "CHE",
+      "fr": ["chemise", "surchemise", "chemisier", "tunique", "vareuse", "chemisette"],
+      "en": ["shirt", "overshirt", "button down", "button up", "tunic", "shirt jacket"]
+    },
+    {
+      "fn4": "CHE",
+      "fn5": "BLO",
+      "fr": ["blouse"],
+      "en": ["blouse"]
+    },
+    {
+      "fn4": "TSH",
+      "fr": ["tee shirt", "t shirt", "tshirt", "tee"],
+      "en": ["t shirt", "tshirt", "tee", "tees", "long sleeve tee", "henley", "polo", "polo shirt", "rugby shirt"]
+    },
+    {
+      "fn4": "TSH",
+      "fn5": "TSM",
+      "fr": ["debardeur", "marcel"],
+      "en": ["tank", "tank top", "cami", "camisole", "singlet", "vest top", "tanktop"]
+    },
+    {
+      "fn4": "TSH",
+      "fn5": "TOP",
+      "fr": ["top", "caraco", "body", "brassiere top"],
+      "en": ["top", "tops", "bodysuit", "body", "crop top", "halter", "bustier", "corset", "bandeau top"],
+      "_note": "Tops/bodies have no FN4 family: proposed under TSH with FN5 TOP — business decision to validate"
+    },
+    {
+      "fn4": "SWE",
+      "fr": ["sweat", "sweatshirt", "sweat shirt"],
+      "en": ["sweatshirt", "sweat shirt", "crewneck sweatshirt"]
+    },
+    {
+      "fn4": "SWE",
+      "fn5": "HOO",
+      "fr": ["hoodie", "sweat a capuche", "sweatshirt a capuche"],
+      "en": ["hoodie", "hoody", "zip hoodie"]
+    },
+    {
+      "fn4": "PUL",
+      "fr": ["pull", "pullover", "col roule", "sous pull", "maille", "pull over"],
+      "en": ["sweater", "jumper", "pullover", "turtleneck", "roll neck", "rollneck", "crew neck", "crewneck", "knit", "knit vest", "sweater vest", "knit polo", "polo sweater", "mock neck sweater", "v neck knit"]
+    },
+    {
+      "fn4": "CAR",
+      "fr": ["cardigan", "gilet"],
+      "en": ["cardigan", "cardi"]
+    },
+    {
+      "fn4": "VES",
+      "fr": ["veste", "veston", "saharienne", "tailleur", "coupe vent"],
+      "en": ["jacket", "suit", "tuxedo", "shacket", "vest", "waistcoat", "anorak", "windbreaker", "gilet", "field jacket", "chore jacket", "rain jacket", "duster"]
+    },
+    {
+      "fn4": "VES",
+      "fn5": "VFO",
+      "fr": ["blazer"],
+      "en": ["blazer", "sleeveless blazer"]
+    },
+    {
+      "fn4": "BLS",
+      "fr": ["blouson", "bomber", "perfecto", "teddy", "bombardier"],
+      "en": ["bomber", "blouson", "biker", "biker jacket", "bomber jacket", "varsity jacket", "harrington", "moto jacket", "aviator jacket", "blouson jacket"]
+    },
+    {
+      "fn4": "JEA",
+      "fn5": "BLJ",
+      "fr": ["veste en jean", "blouson en jean", "veste jean"],
+      "en": ["denim jacket", "jean jacket", "trucker jacket"]
+    },
+    {
+      "fn4": "MAN",
+      "fr": ["manteau", "impermeable", "cape", "poncho", "duffle coat", "pardessus"],
+      "en": ["coat", "overcoat", "peacoat", "raincoat", "cape", "poncho", "mac", "topcoat", "car coat", "shearling coat", "cocoon coat"]
+    },
+    {
+      "fn4": "MAN",
+      "fn5": "TRE",
+      "fr": ["trench"],
+      "en": ["trench", "trench coat", "trenchcoat", "trenchcoats"]
+    },
+    {
+      "fn4": "MAN",
+      "fn5": "PAR",
+      "fr": ["parka"],
+      "en": ["parka"]
+    },
+    {
+      "fn4": "MAN",
+      "fn5": "CAB",
+      "fr": ["caban"]
+    },
+    {
+      "fn4": "MAN",
+      "fn5": "DOU",
+      "fr": ["doudoune"],
+      "en": ["puffer", "puffer jacket", "down jacket", "puffer coat", "padded jacket", "quilted jacket"]
+    },
+    {
+      "fn4": "CHA",
+      "fr": ["chaussures", "chaussure", "ballerines", "ballerine", "mules", "mule", "slingbacks", "slingback", "espadrilles", "tongs", "babies", "richelieu", "richelieus", "chaussons", "souliers", "compensees", "slippers"],
+      "en": ["shoes", "shoe", "flats", "ballet flats", "ballet flat", "ballerinas", "mules", "mule", "slingbacks", "slingback", "espadrilles", "slides", "slide", "wedges", "wedge", "heels", "heel", "kitten heels", "platforms", "oxfords", "brogues", "creepers", "flip flops", "slippers", "slipper", "mary janes", "mary jane", "footwear"]
+    },
+    {
+      "fn4": "CHA",
+      "fn5": "BSK",
+      "fr": ["baskets", "basket", "sneakers", "sneaker", "tennis"],
+      "en": ["sneakers", "sneaker", "trainers", "trainer", "runners"]
+    },
+    {
+      "fn4": "CHA",
+      "fn5": "BTE",
+      "fr": ["bottes", "botte", "cuissardes"],
+      "en": ["boots", "boot", "knee high boot", "riding boot", "rain boot"]
+    },
+    {
+      "fn4": "CHA",
+      "fn5": "BTI",
+      "fr": ["bottines", "bottine", "low boots"],
+      "en": ["ankle boots", "ankle boot", "booties", "chelsea boot", "chelsea boots"]
+    },
+    {
+      "fn4": "CHA",
+      "fn5": "DER",
+      "fr": ["derbies", "derby"],
+      "en": ["derbies", "derby", "derby shoes"]
+    },
+    {
+      "fn4": "CHA",
+      "fn5": "ESC",
+      "fr": ["escarpins", "escarpin"],
+      "en": ["pumps", "pump", "stilettos"]
+    },
+    {
+      "fn4": "CHA",
+      "fn5": "MOC",
+      "fr": ["mocassins", "mocassin"],
+      "en": ["loafers", "loafer", "moccasins", "moccasin"]
+    },
+    {
+      "fn4": "CHA",
+      "fn5": "SAB",
+      "fr": ["sabots", "sabot"],
+      "en": ["clogs", "clog"]
+    },
+    {
+      "fn4": "CHA",
+      "fn5": "SAN",
+      "fr": ["sandales", "sandale", "nu pieds"],
+      "en": ["sandals", "sandal", "thong sandals"]
+    },
+    {
+      "fn4": "SEM",
+      "fr": ["sac", "cabas", "besace", "sac a dos", "banane", "vanity", "pochette", "pochon", "minaudiere", "cartable", "valise", "bagage"],
+      "en": ["bag", "bags", "handbag", "tote", "tote bag", "clutch", "crossbody", "backpack", "rucksack", "pouch", "bucket bag", "shoulder bag", "top handle", "messenger", "duffel", "duffle", "weekender", "bum bag", "belt bag", "fanny pack", "wristlet", "satchel", "hobo", "baguette", "laptop case", "laptop bag", "laptop portfolio", "wash bag", "toiletry bag", "cabin bag", "trolley", "suitcase", "check in bag", "shopper", "rolltop", "lunch bag", "cooler bag", "minaudiere"]
+    },
+    {
+      "fn4": "SEM",
+      "fn5": "PNR",
+      "fr": ["panier"],
+      "en": ["basket bag", "straw bag"]
+    },
+    {
+      "fn4": "SEM",
+      "fn5": "PMA",
+      "fr": ["porte cartes", "porte carte", "porte monnaie", "portefeuille", "trousse", "etui", "porte cles", "porte cle", "porte documents", "porte clefs", "porte clef", "porte passeport", "porte telephone"],
+      "en": ["wallet", "card holder", "cardholder", "card case", "coin purse", "purse", "key ring", "keyring", "keychain", "key holder", "passport holder", "phone case", "airpods case", "money clip", "lipstick case", "cigarette case", "document holder"]
+    },
+    {
+      "fn4": "CEI",
+      "fr": ["ceinture"],
+      "en": ["belt", "belts"]
+    },
+    {
+      "fn4": "ECH",
+      "fr": ["echarpe", "etole", "snood", "col", "cheche", "tour de cou", "cache col", "cagoule"],
+      "en": ["scarf", "scarves", "stole", "shawl", "snood", "neckerchief", "headscarf", "balaclava"]
+    },
+    {
+      "fn4": "ECH",
+      "fn5": "FOU",
+      "fr": ["foulard", "carre"],
+      "en": ["foulard", "silk scarf", "square scarf"]
+    },
+    {
+      "fn4": "ECH",
+      "fn5": "FIC",
+      "fr": ["fichu"]
+    },
+    {
+      "fn4": "BIJ",
+      "fr": ["bijou", "bijoux", "anneaux", "chaine", "bijou de sac"],
+      "en": ["jewelry", "jewellery", "anklet", "charm", "charms", "body chain"]
+    },
+    {
+      "fn4": "BIJ",
+      "fn5": "BAG",
+      "fr": ["bague", "chevaliere"],
+      "en": ["ring", "rings", "signet ring"]
+    },
+    {
+      "fn4": "BIJ",
+      "fn5": "BRA",
+      "fr": ["bracelet", "jonc", "manchette", "gourmette"],
+      "en": ["bracelet", "bangle", "cuff", "chain bracelet"]
+    },
+    {
+      "fn4": "BIJ",
+      "fn5": "COL",
+      "fr": ["collier", "ras de cou"],
+      "en": ["necklace", "choker", "chain necklace"]
+    },
+    {
+      "fn4": "BIJ",
+      "fn5": "BOR",
+      "fr": ["boucles d oreilles", "boucle d oreille", "boucles", "creoles", "creole", "puces", "ear cuff", "mono boucle"],
+      "en": ["earrings", "earring", "hoops", "hoop", "ear cuff", "ear cuffs", "drop earrings", "ear climber"]
+    },
+    {
+      "fn4": "BIJ",
+      "fn5": "PEN",
+      "fr": ["pendentif"],
+      "en": ["pendant"]
+    },
+    {
+      "fn4": "BIJ",
+      "fn5": "SAU",
+      "fr": ["sautoir"]
+    },
+    {
+      "fn4": "BIJ",
+      "fn5": "BRC",
+      "fr": ["broche"],
+      "en": ["brooch", "pin"]
+    },
+    {
+      "fn4": "AUT",
+      "fn5": "LUN",
+      "fr": ["lunettes", "lunettes de soleil", "lunette", "solaires"],
+      "en": ["sunglasses", "glasses", "eyewear", "optical frames"],
+      "any": ["oliver peoples"]
+    },
+    {
+      "fn4": "AUT",
+      "fn5": "CHA",
+      "fr": ["chapeau", "casquette", "beret", "bob", "capeline", "capuche"],
+      "en": ["hat", "cap", "baseball cap", "bucket hat", "beret", "fedora", "sun hat", "visor", "pillbox hat", "hood"]
+    },
+    {
+      "fn4": "AUT",
+      "fn5": "BON",
+      "fr": ["bonnet"],
+      "en": ["beanie"]
+    },
+    {
+      "fn4": "AUT",
+      "fn5": "GAN",
+      "fr": ["gants", "gant", "mitaines", "moufles"],
+      "en": ["gloves", "glove", "mittens", "wrist cuffs"]
+    },
+    {
+      "fn4": "AUT",
+      "fn5": "CHS",
+      "fr": ["chaussettes", "socquettes"],
+      "en": ["socks", "sock"]
+    },
+    {
+      "fn4": "AUT",
+      "fn5": "CLT",
+      "fr": ["collant", "collants"],
+      "en": ["tights"]
+    },
+    {
+      "fn4": "AUT",
+      "fn5": "PCH",
+      "fr": ["chouchou", "pince a cheveux", "pince cheveux", "barrette", "serre tete", "pinces"],
+      "en": ["scrunchie", "hair clip", "claw clip", "hair band", "headband", "hair tie", "hair slide", "hair accessory", "crown", "tiara"]
+    },
+    {
+      "fn4": "AUT",
+      "fn5": "BAN",
+      "fr": ["bandana"],
+      "en": ["bandana"]
+    },
+    {
+      "fn4": "AUT",
+      "fr": ["cravate", "noeud papillon", "parapluie", "bretelles", "sangle", "bandouliere", "montre", "mousqueton", "porte briquet"],
+      "en": ["tie", "bow tie", "umbrella", "strap", "bag strap", "suspenders", "watch", "bowtie", "carabiner"]
+    },
+    {
+      "out_of_scope": true,
+      "fr": ["maillot de bain", "maillot", "haut de maillot", "bas de maillot", "bikini", "culotte", "tanga", "soutien gorge", "lingerie", "calecon", "slip", "pyjama", "peignoir", "nuisette", "pareo"],
+      "en": ["swimsuit", "swimwear", "swim", "bikini", "bikini top", "bikini bottom", "bikini bottoms", "one piece", "tankini", "swim shorts", "swim trunks", "trunks", "bra", "bralette", "briefs", "brief", "boxers", "underwear", "lingerie", "thong", "pyjama", "pyjamas", "pajama", "pajamas", "pj", "sleep set", "bathrobe", "robe de chambre", "nightdress", "pareo", "boxer", "pasties", "nubra", "sarong swim", "pyjama pants", "pajama pants", "pj pants", "pyjama shorts", "pj culottes", "pj shorts", "sleep shorts", "lounge pants"],
+      "_note": "Swimwear, lingerie and nightwear have no FN4 family: out_of_scope proposed — business decision to validate"
+    },
+    {
+      "out_of_scope": true,
+      "fr": ["bougie", "parfum", "eau de parfum", "savon", "creme", "lotion", "rouge a levres", "baume", "gloss", "mascara", "palette", "fard", "brume", "huile", "diffuseur", "encens", "peigne", "brosse"],
+      "en": ["candle", "candles", "fragrance", "perfume", "eau de parfum", "travel spray", "soap", "lotion", "cream", "hand cream", "body lotion", "lipstick", "lip balm", "lip care", "incense", "diffuser", "refill", "perfume oil", "cleaner", "cleaning spray", "neutralizer", "shampoo", "comb", "hair brush"]
+    },
+    {
+      "out_of_scope": true,
+      "fr": ["vase", "assiette", "tasse", "verres", "verre", "plaid", "coussin", "serviette", "sets de table", "set de table", "porte stylos", "serre livres", "porte notes", "porte courrier", "set de bureau", "carnet", "couvre carnet", "sculpture", "bougeoir", "plateau", "mug", "livre", "magazine", "affiche", "poster", "tirage photo", "tableau", "objet", "vaisselle", "boite", "laisse", "jouet", "gamelle", "tablier", "peluche", "miroir"],
+      "en": ["vase", "plate", "plates", "cup", "cups", "mug", "bowl", "bowls", "tumbler", "bottle", "water bottle", "carafe", "glass container", "tray", "napkin ring", "napkin rings", "playing cards", "candlestick", "candle holder", "incense holder", "lighter cover", "bar set", "stationery holder", "towel", "beach towel", "blanket", "picnic blanket", "cushion", "pillow", "lamp", "floor lamp", "table lamp", "chair", "mirror", "book", "magazine", "poster", "painting", "notebook", "lunch box", "travel tag", "espresso cup", "dessert plate", "flask", "poop bag", "pet", "dog", "photograph", "leash", "dog toy", "apron", "plush", "teddy bear", "masterpiece", "artwork", "lighter"]
+    }
+  ],
+  "fallback_excluded_fn4": ["CAL", "CIN", "CTP", "EDI", "HOU", "KDO", "LOO", "MAQ", "OBJ", "PAP", "PCH", "PHO", "PKB", "PKE", "PLC", "POC", "POS", "PPS", "RUB", "SPA", "STE", "STI", "TOT", "TRA", "XXX"],
+  "fallback_excluded_fn5": [],
+  "fr_function_words": ["de", "du", "des", "en", "la", "le", "les", "et", "a", "au", "aux", "d", "l"],
+  "compatible_fn4_groups": [
+    ["PAN", "SHO", "JEA", "JUP"],
+    ["VES", "MAN", "BLS"],
+    ["TSH", "CHE", "PUL", "CAR", "SWE"],
+    ["ROB", "COM"]
+  ]
+}

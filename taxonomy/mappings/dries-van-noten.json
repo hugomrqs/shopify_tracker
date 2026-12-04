@@ -1,0 +1,149 @@
+{
+  "_title_language": "en",
+  "Pants": {
+    "fn4": "PAN"
+  },
+  "Shoes": {
+    "generic": true,
+    "default": {
+      "fn4": "CHA"
+    }
+  },
+  "Jewelry": {
+    "generic": true,
+    "default": {
+      "fn4": "BIJ"
+    }
+  },
+  "Bags & Leather Goods": {
+    "generic": true,
+    "default": {
+      "fn4": "SEM"
+    }
+  },
+  "Tops & Blouses": {
+    "generic": true,
+    "default": {
+      "fn4": "CHE"
+    }
+  },
+  "Coats & Jackets": {
+    "generic": true,
+    "default": {
+      "fn4": "VES"
+    }
+  },
+  "T-shirts & Sweatshirts": {
+    "generic": true,
+    "default": {
+      "fn4": "TSH"
+    }
+  },
+  "Shirts": {
+    "fn4": "CHE"
+  },
+  "Knitwear": {
+    "generic": true,
+    "default": {
+      "fn4": "PUL"
+    }
+  },
+  "Skirts": {
+    "fn4": "JUP"
+  },
+  "Blazers": {
+    "fn4": "VES",
+    "fn5": "VFO"
+  },
+  "Scarves & Foulards": {
+    "fn4": "ECH"
+  },
+  "Dresses": {
+    "fn4": "ROB"
+  },
+  "Belts": {
+    "fn4": "CEI"
+  },
+  "Sunglasses": {
+    "fn4": "AUT",
+    "fn5": "LUN"
+  },
+  "Swimwear": {
+    "out_of_scope": true
+  },
+  "Ties": {
+    "fn4": "AUT"
+  },
+  "Refills": {
+    "out_of_scope": true
+  },
+  "Travel set": {
+    "out_of_scope": true
+  },
+  "Suits": {
+    "fn4": "VES"
+  },
+  "Sample Spritzer": {
+    "out_of_scope": true
+  },
+  "": {
+    "generic": true
+  },
+  "Discovery Sets": {
+    "out_of_scope": true
+  },
+  "Travel Vial": {
+    "out_of_scope": true
+  },
+  "Liquid Soap": {
+    "out_of_scope": true
+  },
+  "Sample Liquid Soap": {
+    "out_of_scope": true
+  },
+  "Body Lotion": {
+    "out_of_scope": true
+  },
+  "Sample Body Lotion": {
+    "out_of_scope": true
+  },
+  "Hand Cream": {
+    "out_of_scope": true
+  },
+  "Hand & Body Set": {
+    "out_of_scope": true
+  },
+  "Beauty Accessories": {
+    "out_of_scope": true
+  },
+  "Eaux de Parfum": {
+    "out_of_scope": true
+  },
+  "Sample Deluxe": {
+    "out_of_scope": true
+  },
+  "Gloves": {
+    "fn4": "AUT",
+    "fn5": "GAN"
+  },
+  "Lipstick set": {
+    "out_of_scope": true
+  },
+  "Refillable lipstick": {
+    "out_of_scope": true
+  },
+  "Hats & Caps": {
+    "fn4": "AUT",
+    "fn5": "CHA"
+  },
+  "Socks": {
+    "fn4": "AUT",
+    "fn5": "CHS"
+  },
+  "Refillable lipbalm": {
+    "out_of_scope": true
+  },
+  "Refillable lipcare": {
+    "out_of_scope": true
+  }
+}

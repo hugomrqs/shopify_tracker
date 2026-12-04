@@ -1,0 +1,113 @@
+{
+  "_title_language": "en",
+  "DRESSES": {
+    "fn4": "ROB"
+  },
+  "SHOES": {
+    "generic": true,
+    "default": {
+      "fn4": "CHA"
+    }
+  },
+  "TOPS": {
+    "generic": true,
+    "default": {
+      "fn4": "TSH",
+      "fn5": "TOP"
+    }
+  },
+  "FASHION HANDBAGS": {
+    "generic": true,
+    "default": {
+      "fn4": "SEM"
+    }
+  },
+  "SWIM": {
+    "out_of_scope": true
+  },
+  "FASHION CORE HANDBAGS": {
+    "generic": true,
+    "default": {
+      "fn4": "SEM"
+    }
+  },
+  "DENIM": {
+    "generic": true,
+    "default": {
+      "fn4": "JEA"
+    }
+  },
+  "SWEATERS": {
+    "generic": true,
+    "default": {
+      "fn4": "PUL"
+    }
+  },
+  "HOME - OOAK": {
+    "out_of_scope": true
+  },
+  "PANTS": {
+    "fn4": "PAN"
+  },
+  "SKIRTS": {
+    "fn4": "JUP"
+  },
+  "ACCESSORIES": {
+    "generic": true
+  },
+  "JACKETS": {
+    "generic": true,
+    "default": {
+      "fn4": "VES"
+    }
+  },
+  "CUSTOM PET HANDBAGS": {
+    "out_of_scope": true
+  },
+  "HOME - PRODUCED": {
+    "out_of_scope": true
+  },
+  "SHORTS": {
+    "fn4": "SHO"
+  },
+  "SWIM COVERUP": {
+    "generic": true,
+    "default": {
+      "fn4": "ROB"
+    }
+  },
+  "PET KNITWEAR": {
+    "out_of_scope": true
+  },
+  "CUSTOM PET ACCESSORIES": {
+    "out_of_scope": true
+  },
+  "CUSTOM PET SWEATSHIRTS": {
+    "out_of_scope": true
+  },
+  "HOME - BEADED": {
+    "out_of_scope": true
+  },
+  "CUSTOM PET SWEATERS": {
+    "out_of_scope": true
+  },
+  "DENIM JACKETS": {
+    "fn4": "JEA",
+    "fn5": "BLJ"
+  },
+  "CUSTOM PET SHIRTS": {
+    "out_of_scope": true
+  },
+  "PET ACCESSORIES": {
+    "out_of_scope": true
+  },
+  "CUSTOM PET JACKETS": {
+    "out_of_scope": true
+  },
+  "CUSTOM FOOTWEAR": {
+    "fn4": "CHA"
+  },
+  "JEWELRY": {
+    "fn4": "BIJ"
+  }
+}

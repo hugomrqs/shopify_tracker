@@ -1,0 +1,143 @@
+{
+  "_title_language": "fr",
+  "": {
+    "generic": true
+  },
+  "CHAUSSETTES": {
+    "fn4": "AUT",
+    "fn5": "CHS"
+  },
+  "ROBE": {
+    "fn4": "ROB"
+  },
+  "CHEMISES": {
+    "generic": true,
+    "default": {
+      "fn4": "CHE"
+    }
+  },
+  "JUPE": {
+    "fn4": "JUP"
+  },
+  "T SHIRT": {
+    "generic": true,
+    "default": {
+      "fn4": "TSH"
+    }
+  },
+  "COIFFANT": {
+    "out_of_scope": true
+  },
+  "MAILLE PULL": {
+    "generic": true,
+    "default": {
+      "fn4": "PUL"
+    }
+  },
+  "SACS": {
+    "fn4": "SEM"
+  },
+  "TOP": {
+    "fn4": "TSH",
+    "fn5": "TOP"
+  },
+  "PANTALON": {
+    "generic": true,
+    "default": {
+      "fn4": "PAN"
+    }
+  },
+  "MAILLE GILET": {
+    "fn4": "CAR"
+  },
+  "SANDALES": {
+    "generic": true,
+    "default": {
+      "fn4": "CHA",
+      "fn5": "SAN"
+    }
+  },
+  "VESTE-BLOUSON": {
+    "generic": true,
+    "default": {
+      "fn4": "VES"
+    }
+  },
+  "SHORT": {
+    "fn4": "SHO"
+  },
+  "PARKA-DOUDOUNE": {
+    "generic": true,
+    "default": {
+      "fn4": "MAN",
+      "fn5": "DOU"
+    }
+  },
+  "SNEAKER": {
+    "generic": true,
+    "default": {
+      "fn4": "CHA"
+    }
+  },
+  "VESTE": {
+    "fn4": "VES"
+  },
+  "BLOUSES": {
+    "fn4": "CHE",
+    "fn5": "BLO"
+  },
+  "HAUT": {
+    "generic": true,
+    "default": {
+      "fn4": "TSH",
+      "fn5": "TOP"
+    }
+  },
+  "GANT": {
+    "fn4": "AUT",
+    "fn5": "GAN"
+  },
+  "TOUR DE COU": {
+    "fn4": "ECH"
+  },
+  "PETITE MAROQUINERIE": {
+    "fn4": "SEM",
+    "fn5": "PMA"
+  },
+  "VESTE EN CUIR": {
+    "fn4": "VES"
+  },
+  "MOCASSIN / RICHELIEU": {
+    "fn4": "CHA"
+  },
+  "ESCARPIN": {
+    "fn4": "CHA",
+    "fn5": "ESC"
+  },
+  "BAS": {
+    "generic": true
+  },
+  "TRENCH": {
+    "fn4": "MAN",
+    "fn5": "TRE"
+  },
+  "MANTEAUX": {
+    "fn4": "MAN"
+  },
+  "JEANS": {
+    "fn4": "JEA"
+  },
+  "BOTTES": {
+    "fn4": "CHA",
+    "fn5": "BTE"
+  },
+  "ACCESSOIRES": {
+    "generic": true
+  },
+  "SWEATSHIRT": {
+    "generic": true
+  },
+  "PEAU LAINEE": {
+    "out_of_scope": true
+  }
+}

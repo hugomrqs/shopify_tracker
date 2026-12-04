@@ -1,0 +1,166 @@
+{
+  "_title_language": "en",
+  "Bags": {
+    "generic": true,
+    "default": {
+      "fn4": "SEM"
+    }
+  },
+  "Shoes": {
+    "generic": true,
+    "default": {
+      "fn4": "CHA"
+    }
+  },
+  "Dresses": {
+    "fn4": "ROB"
+  },
+  "Knitwear": {
+    "generic": true,
+    "default": {
+      "fn4": "PUL"
+    }
+  },
+  "Trousers": {
+    "generic": true,
+    "default": {
+      "fn4": "PAN"
+    }
+  },
+  "Skirts": {
+    "fn4": "JUP"
+  },
+  "Fashion Jewellery": {
+    "generic": true,
+    "default": {
+      "fn4": "BIJ"
+    }
+  },
+  "Swimwear": {
+    "out_of_scope": true
+  },
+  "Coat": {
+    "generic": true,
+    "default": {
+      "fn4": "MAN"
+    }
+  },
+  "Tops": {
+    "generic": true,
+    "default": {
+      "fn4": "TSH",
+      "fn5": "TOP"
+    }
+  },
+  "Jacket": {
+    "generic": true,
+    "default": {
+      "fn4": "VES"
+    }
+  },
+  "Scarves": {
+    "fn4": "ECH"
+  },
+  "Shirts": {
+    "generic": true,
+    "default": {
+      "fn4": "CHE"
+    }
+  },
+  "Denim": {
+    "generic": true,
+    "default": {
+      "fn4": "JEA"
+    }
+  },
+  "Fine Jewellery": {
+    "generic": true,
+    "default": {
+      "fn4": "BIJ"
+    }
+  },
+  "Slg": {
+    "generic": true,
+    "default": {
+      "fn4": "SEM",
+      "fn5": "PMA"
+    }
+  },
+  "Blouses": {
+    "generic": true,
+    "default": {
+      "fn4": "CHE",
+      "fn5": "BLO"
+    }
+  },
+  "Jersey": {
+    "generic": true,
+    "default": {
+      "fn4": "TSH"
+    }
+  },
+  "Blazers": {
+    "generic": true,
+    "default": {
+      "fn4": "VES",
+      "fn5": "VFO"
+    }
+  },
+  "Shorts": {
+    "generic": true,
+    "default": {
+      "fn4": "SHO"
+    }
+  },
+  "Hats": {
+    "fn4": "AUT",
+    "fn5": "CHA"
+  },
+  "Sunglasses": {
+    "fn4": "AUT",
+    "fn5": "LUN"
+  },
+  "Outerwear": {
+    "generic": true,
+    "default": {
+      "fn4": "VES"
+    }
+  },
+  "Belts": {
+    "fn4": "CEI"
+  },
+  "Socks": {
+    "fn4": "AUT",
+    "fn5": "CHS"
+  },
+  "Gloves": {
+    "fn4": "AUT",
+    "fn5": "GAN"
+  },
+  "Soft accessories": {
+    "generic": true,
+    "default": {
+      "fn4": "ECH"
+    }
+  },
+  "Ties": {
+    "fn4": "AUT"
+  },
+  "Silk scarves": {
+    "fn4": "ECH",
+    "fn5": "FOU"
+  },
+  "Towels": {
+    "out_of_scope": true
+  },
+  "Cape": {
+    "fn4": "MAN"
+  },
+  "Other": {
+    "generic": true
+  },
+  "Leggings": {
+    "fn4": "PAN",
+    "fn5": "LEG"
+  }
+}

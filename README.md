@@ -39,14 +39,21 @@ Cloud Scheduler (cron quotidien, 06:00 UTC)
         │  déclenche
         ▼
 Cloud Run Job "shopify-tracker"
+        │  taux BCE du jour -> fx_rates/{date}   (une fois par run)
         │  pour chaque shop :
-        │    GET {domaine}/products.json  (pagination jusqu'à page vide)
+        │    GET {marché}/products.json pour chaque marché (pagination jusqu'à page vide)
         │    upsert -> products/ (bronze, brut)
+        │    marchés gardés en mémoire -> products_v2/ (une écriture par référence colorée)
         ▼
         │  normalize_categories.run() (voir "Catégorisation" plus bas)
         ▼
-Firestore products_normalized/ (silver, catégorisé — c'est ce que lit le dashboard)
+Firestore products_normalized/ (silver, catégorisé — lu par le dashboard actuel,
+          à remplacer par products_v2, cf. docs/specs/products_v2.md)
 ```
+
+Un échec sur une marque (crawl ou products_v2) n'interrompt pas les autres ;
+le log de fin de run donne, par marque : références créées / prix modifiés /
+passées discontinued / revenues actives / exclues / orphelines.
 
 ## Modèle de données (Firestore)
 
@@ -60,6 +67,25 @@ products/{brand-slug}_{shopify_product_id}            # bronze — tout produit 
     # un document par run : permet de reconstruire l'historique de prix
     # et de disponibilité sans avoir à re-crawler le passé.
     min_price, max_price, variants[], captured_at
+
+products_v2/{brand-slug}_{home_shopify_id}_{color-slug} # 1 doc = 1 référence colorée
+  brand, brand_slug, name (titre sans la couleur), title, color, color_slug,
+  color_family (code : noir, ecru_beige, dore…), color_source (option|tags|title|handle),
+  style_id ({brand-slug}_{home_shopify_id} : relie les couleurs d'un modèle),
+  shopify_id, handle, product_type, source_url, images[] (de la couleur),
+  category, category_mapping_status, available, sizes_available[],
+  home_market, secondary_orphan,
+  prices: {EUR: [{amount, compare_at, date}, ...], GBP: [...]}   # changements seulement, triés par date
+  current_prices: {EUR: {amount, compare_at, on_sale, last_seen, market}}  # devises vues à ce run
+  price_stats: {EUR: {min_price, max_price}}
+  reference_price: {amount_eur, full_price_eur, source_currency, fx_rate, fx_date} | null
+  status: active | discontinued, discontinued_at, first_seen_at, last_seen_at, last_crawl_date
+  # Orphelins inclus (produit présent seulement sur un marché secondaire,
+  # `secondary_orphans: "include"` dans shops.py, ex. Frankie Shop EU) :
+  # id {brand-slug}_{préfixe-instance}-{id}_{color-slug}, ex. the-frankie-shop_eu-148…_black
+
+fx_rates/{date}                                        # taux BCE (unités par 1 EUR)
+  date, rates: {USD, GBP, CHF, SEK, ...}, base: "EUR", source_url
 
 products_normalized/{brand-slug}_{shopify_product_id}  # silver — sous-ensemble catégorisé
   # miroir complet du document products/ correspondant, plus :
@@ -78,7 +104,12 @@ dashboard**, pas `products`. Un produit qui ne matche rien reste dans
 `products` mais n'apparaît jamais dans `products_normalized`, donc jamais
 sur le site.
 
-Ordre de résolution, par produit :
+Ordre de résolution, par produit (T7 : un dictionnaire par marque dans
+`taxonomy/mappings/`, entrées `{"generic": true[, "default": ...]}` pour
+les rayons mixtes, règles sur tags `_tags`, mots-clés vêtements FR/EN du
+titre dans `taxonomy/category_keywords.json`, non-produits de
+`taxonomy/exclusions.json` en `out_of_scope` — voir la docstring de
+`normalize_categories.resolve`) :
 
 1. **Lookup direct** : `taxonomy/mappings/<brand-slug>.json` mappe le
    `product_type` Shopify de la marque (ex. `"Jeans"`, `"Petite
@@ -133,6 +164,30 @@ les mêmes règles à ses propres données (Mongo, marques non-Shopify) —
 deux pipelines séparés, même référentiel FN4/FN5 et même logique de
 scoring.
 
+## Couleurs et références colorées (products_v2)
+
+Un produit = une référence colorée : un produit Shopify à N couleurs donne N
+docs `products_v2`. La couleur vient, dans l'ordre, de l'option
+Couleur/Color, sinon des règles de la marque dans
+`taxonomy/colors/<brand-slug>.json` (préfixe de tag, séparateur de titre,
+mots couleur du titre/handle, code couleur du handle…), sinon `null`. La
+famille (`color_family`) vient de `taxonomy/color_families.json` (codes +
+libellés). Aucun code spécifique à une marque : corriger ou ajouter une
+marque = éditer ces JSON.
+
+Les non-produits (lookbooks Isabel Marant, bannières By Far, pages
+éditoriales DVN, services Totême, cartes cadeaux…) sont listés dans
+`taxonomy/exclusions.json` : jamais écrits dans `products_v2`, comptés dans le
+résumé.
+
+```bash
+python -m crawler.colors_report                       # couverture couleur par marque (lecture seule de products)
+python -m crawler.products_v2 --dry-run               # crawl live + construction, AUCUNE écriture
+python -m crawler.products_v2 --dry-run --brand Rains --brand Soeur
+python -m crawler.products_v2 --write --brand Rains   # écriture réelle (à lancer par un humain)
+pip install -r requirements-dev.txt && pytest -q      # tests (sans réseau ni Firestore)
+```
+
 ## Structure du projet
 
 ```
@@ -143,11 +198,21 @@ shopify_tracker/
     firestore_store.py    # upsert produit + snapshot journalier
     taxonomy.py            # chargeur des codebooks FN4/FN5
     category_matching.py   # fallback flou (difflib) sur le titre
-    main.py                # orchestration + appel à normalize_categories.run()
+    main.py                # orchestration : bronze + products_v2 + normalize_categories.run()
+    products_v2.py         # construction/écriture des références colorées (+ --dry-run)
+    colors.py              # extraction couleur / nom / images par référence
+    colors_report.py       # rapport de couverture couleur
+    price_history.py       # historique de prix par devise (fonctions pures)
+    fx.py                  # taux BCE, prix de référence EUR
+    exclusions.py          # non-produits exclus de products_v2
   taxonomy/
     FN3.csv, FN4.csv, FN5.csv, FN6.csv   # référentiel Soeur (codes/libellés)
     mappings/
       rouje.json           # dictionnaire product_type -> FN4/FN5 par marque
+    colors/<brand-slug>.json  # règles couleur par marque
+    color_families.json    # vocabulaire couleur -> famille (codes + libellés)
+    exclusions.json        # non-produits (looks, bannières, services, cartes cadeaux)
+  tests/                   # pytest, fixtures Shopify réelles
   normalize_categories.py  # bronze (products) -> silver (products_normalized)
   deploy/
     deploy.sh              # provisioning GCP complet (projet, Firestore, Cloud Run, Scheduler)

@@ -54,10 +54,13 @@ from pathlib import Path
 from crawler import firestore_store
 from crawler.category_matching import (
     HIGH_CONFIDENCE_THRESHOLD,
+    compatible_fn4,
+    guess_category_from_keywords,
     guess_category_from_name,
     is_known_taxonomy_gap,
     is_out_of_scope_by_name,
 )
+from crawler.exclusions import load_exclusions
 from crawler.taxonomy import load_fn4, load_fn5
 
 logger = logging.getLogger(__name__)
@@ -76,6 +79,30 @@ def _slugify(value: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-")
 
 
+def _iter_all(collection_ref, page_size: int = 500):
+    """Cursor-paginated equivalent of collection_ref.stream().
+
+    A single unbounded .stream() over a collection this size (16k+ docs)
+    reliably hits a server-side "Query timed out" 503 from Firestore, and
+    the installed google-cloud-firestore version's own retry-after-
+    exception path is broken (AttributeError on _UnaryStreamMultiCallable),
+    so it can't self-heal — every run failed on it. Reading in bounded
+    pages ordered by document id keeps each individual query well under
+    the timeout instead.
+    """
+    query = collection_ref.order_by("__name__").limit(page_size)
+    last_doc = None
+    while True:
+        page_query = query.start_after(last_doc) if last_doc is not None else query
+        docs = list(page_query.stream())
+        if not docs:
+            return
+        yield from docs
+        if len(docs) < page_size:
+            return
+        last_doc = docs[-1]
+
+
 def load_mapping(brand: str) -> dict:
     path = MAPPINGS_DIR / f"{_slugify(brand)}.json"
     if not path.exists():
@@ -84,25 +111,103 @@ def load_mapping(brand: str) -> dict:
         return json.load(f)
 
 
+def _category(rule: dict, fn4: dict, fn5: dict, **extra) -> dict:
+    fn4_code, fn5_code = rule.get("fn4"), rule.get("fn5")
+    return {
+        "fn4_code": fn4_code,
+        "fn4_label": fn4.get(fn4_code),
+        "fn5_code": fn5_code,
+        "fn5_label": fn5.get(fn5_code) if fn5_code else None,
+        **extra,
+    }
+
+
+def _tag_rule(doc: dict, mapping: dict) -> dict | None:
+    """First `_tags` rule (brand mapping file) whose tag the product carries.
+
+    `_tags` is an ordered {tag: rule} map, most specific first (Isabel
+    Marant tags a necklace both 'cat_necklacebracelet:...' and
+    'cat_accessories:...'); tags compare case-insensitively.
+    """
+    rules = mapping.get("_tags")
+    if not rules:
+        return None
+    tags = doc.get("tags") or []
+    if isinstance(tags, str):
+        tags = [t.strip() for t in tags.split(",")]
+    present = {t.strip().casefold() for t in tags}
+    for tag, rule in rules.items():
+        if tag.casefold() in present:
+            return rule
+    return None
+
+
 def resolve(doc: dict, mapping: dict, fn4: dict, fn5: dict) -> tuple[dict, str]:
-    """Return (update_dict, status) for one product document."""
-    key = doc.get("product_type") or ""
+    """Return (update_dict, status) for one product document.
+
+    Order (every level is data, per brand in taxonomy/mappings/<slug>.json
+    or shared in taxonomy/category_keywords.json):
+      0. non-products listed in taxonomy/exclusions.json (lookbooks,
+         banners, services, gift cards — never written to products_v2) ->
+         "out_of_scope", so they're explicit rather than "unmapped";
+      1. product_type dictionary entry -> "mapped" / "out_of_scope" (unless
+         the title keyword names a different FN4 of the same shelf family,
+         see `compatible_fn4_groups`: then level 3 wins). An
+         entry marked {"generic": true} (a mixed bucket like "Women",
+         "CLOTHING", "Tops & Blouses") doesn't decide: the next levels do,
+         and its optional "default" rule applies only if none of them does;
+      2. `_tags` rules (structured brand tags) -> same statuses;
+      3. garment keywords in the title -> "mapped_from_name" (exact rule,
+         confidence 1.0) or "out_of_scope";
+      4. the generic entry's "default" -> "mapped";
+      5. name-based out_of_scope / known taxonomy gaps / fuzzy title match
+         (unchanged; its target codes are restricted, see
+         category_matching._fallback_excluded).
+    """
+    if doc.get("brand") and load_exclusions(doc["brand"]).reason(doc):
+        return {"category": None, "category_mapping_status": "out_of_scope"}, "out_of_scope"
+
+    # Stripped: Shopify admins leave trailing spaces ("Coffrets ").
+    key = (doc.get("product_type") or "").strip()
     rule = mapping.get(key)
+    default = None
+    if rule and rule.get("generic"):
+        default = rule.get("default")
+        rule = None
+
+    if rule is None:
+        rule = _tag_rule(doc, mapping)
+        if rule and rule.get("generic"):
+            default = default or rule.get("default")
+            rule = None
 
     if rule and rule.get("out_of_scope"):
         return {"category": None, "category_mapping_status": "out_of_scope"}, "out_of_scope"
 
-    if rule:
-        fn4_code, fn5_code = rule.get("fn4"), rule.get("fn5")
-        category = {
-            "fn4_code": fn4_code,
-            "fn4_label": fn4.get(fn4_code),
-            "fn5_code": fn5_code,
-            "fn5_label": fn5.get(fn5_code) if fn5_code else None,
-        }
-        return {"category": category, "category_mapping_status": "mapped"}, "mapped"
-
     title = doc.get("title")
+    keyword_hit = guess_category_from_keywords(title, mapping.get("_title_language"))
+
+    if rule:
+        # A broad shelf ("Pants", "Jackets", "Tops") is refined by a more
+        # precise garment word of the *same family* in the title ("Auggie
+        # Short" -> SHO); a word of another family doesn't override it.
+        if keyword_hit and compatible_fn4(rule.get("fn4"), keyword_hit[0].get("fn4")):
+            target, keyword = keyword_hit
+            category = _category(target, fn4, fn5, confidence=1.0, matched_keyword=keyword)
+            return {"category": category, "category_mapping_status": "mapped_from_name"}, "mapped_from_name"
+        return {"category": _category(rule, fn4, fn5), "category_mapping_status": "mapped"}, "mapped"
+
+    if keyword_hit:
+        target, keyword = keyword_hit
+        if target.get("out_of_scope"):
+            return {"category": None, "category_mapping_status": "out_of_scope"}, "out_of_scope"
+        category = _category(target, fn4, fn5, confidence=1.0, matched_keyword=keyword)
+        return {"category": category, "category_mapping_status": "mapped_from_name"}, "mapped_from_name"
+
+    if default:
+        if default.get("out_of_scope"):
+            return {"category": None, "category_mapping_status": "out_of_scope"}, "out_of_scope"
+        return {"category": _category(default, fn4, fn5), "category_mapping_status": "mapped"}, "mapped"
 
     if is_out_of_scope_by_name(title):
         return {"category": None, "category_mapping_status": "out_of_scope"}, "out_of_scope"
@@ -113,13 +218,7 @@ def resolve(doc: dict, mapping: dict, fn4: dict, fn5: dict) -> tuple[dict, str]:
     guessed_fn4, guessed_fn5, score = guess_category_from_name(title)
     if guessed_fn4:
         status = "mapped_from_name" if score >= HIGH_CONFIDENCE_THRESHOLD else "low_confidence"
-        category = {
-            "fn4_code": guessed_fn4,
-            "fn4_label": fn4.get(guessed_fn4),
-            "fn5_code": guessed_fn5,
-            "fn5_label": fn5.get(guessed_fn5) if guessed_fn5 else None,
-            "confidence": round(score, 2),
-        }
+        category = _category({"fn4": guessed_fn4, "fn5": guessed_fn5}, fn4, fn5, confidence=round(score, 2))
         return {"category": category, "category_mapping_status": status}, status
 
     return {"category": None, "category_mapping_status": "unmapped"}, "unmapped"
@@ -151,9 +250,9 @@ def run(db, dry_run: bool = False, new_only: bool = False) -> None:
     raw_ref = db.collection("products")
     normalized_ref = db.collection("products_normalized")
 
-    existing_normalized_ids = {doc.id for doc in normalized_ref.stream()}
+    existing_normalized_ids = {doc.id for doc in _iter_all(normalized_ref)}
 
-    for doc_snap in raw_ref.stream():
+    for doc_snap in _iter_all(raw_ref):
         doc = doc_snap.to_dict()
         brand = doc.get("brand", "")
         if brand not in mapping_cache:

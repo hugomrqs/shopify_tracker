@@ -1,0 +1,255 @@
+{
+  "_title_language": "en",
+  "Pants": {
+    "generic": true,
+    "default": {
+      "fn4": "PAN"
+    }
+  },
+  "Shirt": {
+    "generic": true,
+    "default": {
+      "fn4": "CHE"
+    }
+  },
+  "Jacket": {
+    "generic": true,
+    "default": {
+      "fn4": "VES"
+    }
+  },
+  "Shorts": {
+    "fn4": "SHO"
+  },
+  "Blazer": {
+    "fn4": "VES",
+    "fn5": "VFO"
+  },
+  "Sweater": {
+    "generic": true,
+    "default": {
+      "fn4": "PUL"
+    }
+  },
+  "Dress": {
+    "fn4": "ROB"
+  },
+  "T-Shirt": {
+    "fn4": "TSH"
+  },
+  "Skirt": {
+    "fn4": "JUP"
+  },
+  "Coat": {
+    "fn4": "MAN"
+  },
+  "Trench": {
+    "generic": true,
+    "default": {
+      "fn4": "MAN",
+      "fn5": "TRE"
+    }
+  },
+  "Top": {
+    "generic": true,
+    "default": {
+      "fn4": "TSH",
+      "fn5": "TOP"
+    }
+  },
+  "Bag": {
+    "generic": true,
+    "default": {
+      "fn4": "SEM"
+    }
+  },
+  "Jeans": {
+    "fn4": "JEA"
+  },
+  "Earrings": {
+    "fn4": "BIJ",
+    "fn5": "BOR"
+  },
+  "Cardigan": {
+    "fn4": "CAR"
+  },
+  "Hat": {
+    "fn4": "AUT",
+    "fn5": "CHA"
+  },
+  "Scarf": {
+    "fn4": "ECH"
+  },
+  "Sweatshirt": {
+    "generic": true,
+    "default": {
+      "fn4": "SWE"
+    }
+  },
+  "Turtleneck": {
+    "fn4": "PUL"
+  },
+  "Polo": {
+    "generic": true,
+    "default": {
+      "fn4": "TSH"
+    }
+  },
+  "Shoes": {
+    "generic": true,
+    "default": {
+      "fn4": "CHA"
+    }
+  },
+  "Belt": {
+    "fn4": "CEI"
+  },
+  "Tank": {
+    "fn4": "TSH",
+    "fn5": "TSM"
+  },
+  "Hoodie": {
+    "fn4": "SWE",
+    "fn5": "HOO"
+  },
+  "Beauty": {
+    "out_of_scope": true
+  },
+  "Sweatpants": {
+    "fn4": "PAN",
+    "fn5": "JOG"
+  },
+  "Sandals": {
+    "fn4": "CHA",
+    "fn5": "SAN"
+  },
+  "Fragrance": {
+    "out_of_scope": true
+  },
+  "Bracelet": {
+    "fn4": "BIJ",
+    "fn5": "BRA"
+  },
+  "Sunglasses": {
+    "fn4": "AUT",
+    "fn5": "LUN"
+  },
+  "Accessories": {
+    "generic": true
+  },
+  "Vest": {
+    "generic": true,
+    "default": {
+      "fn4": "VES"
+    }
+  },
+  "One Piece": {
+    "out_of_scope": true
+  },
+  "Necklace": {
+    "fn4": "BIJ",
+    "fn5": "COL"
+  },
+  "Bodysuit": {
+    "fn4": "TSH",
+    "fn5": "TOP"
+  },
+  "Socks": {
+    "fn4": "AUT",
+    "fn5": "CHS"
+  },
+  "Home Decor": {
+    "out_of_scope": true
+  },
+  "Leggings": {
+    "generic": true,
+    "default": {
+      "fn4": "PAN",
+      "fn5": "LEG"
+    }
+  },
+  "Gloves": {
+    "fn4": "AUT",
+    "fn5": "GAN"
+  },
+  "Candles": {
+    "out_of_scope": true
+  },
+  "Blouse": {
+    "fn4": "CHE",
+    "fn5": "BLO"
+  },
+  "Towels": {
+    "out_of_scope": true
+  },
+  "Boots": {
+    "generic": true,
+    "default": {
+      "fn4": "CHA",
+      "fn5": "BTE"
+    }
+  },
+  "Bralette": {
+    "out_of_scope": true
+  },
+  "Jumpsuit": {
+    "fn4": "COM"
+  },
+  "Beach Towels": {
+    "out_of_scope": true
+  },
+  "Pyjamas": {
+    "out_of_scope": true
+  },
+  "Bikini Bottom": {
+    "out_of_scope": true
+  },
+  "Knit Vest": {
+    "fn4": "PUL"
+  },
+  "Bikini Set": {
+    "out_of_scope": true
+  },
+  "Swim Shorts": {
+    "out_of_scope": true
+  },
+  "Bikini Top": {
+    "out_of_scope": true
+  },
+  "Romper": {
+    "fn4": "COM",
+    "fn5": "CBS"
+  },
+  "Bathrobe": {
+    "out_of_scope": true
+  },
+  "Cape": {
+    "fn4": "MAN"
+  },
+  "Ring": {
+    "fn4": "BIJ",
+    "fn5": "BAG"
+  },
+  "Blanket": {
+    "out_of_scope": true
+  },
+  "Incense": {
+    "out_of_scope": true
+  },
+  "Hair Accessory": {
+    "fn4": "AUT",
+    "fn5": "PCH"
+  },
+  "Water Bottle": {
+    "out_of_scope": true
+  },
+  "Knit Top": {
+    "generic": true,
+    "default": {
+      "fn4": "PUL"
+    }
+  },
+  "Knit Sweater": {
+    "fn4": "PUL"
+  }
+}

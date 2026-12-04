@@ -1,0 +1,7 @@
+{
+  "_doc": "Colors only in the Color option; titles never contain the color ('Stainless Steel 2-Pack Bowls' comes in color 'Steel').",
+  "keep_title_as_name": true,
+  "extra_words": {
+    "cinder": "gris"
+  }
+}

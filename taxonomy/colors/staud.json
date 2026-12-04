@@ -1,0 +1,13 @@
+{
+  "rules": [
+    {
+      "type": "title_separator",
+      "separator": " | "
+    }
+  ],
+  "name_separators": [" | "],
+  "extra_words": {
+    "wash": "bleu"
+  },
+  "_doc": "Colors come from the Color option; titles are 'NAME | COLOR'. 'VINTAGE WASH' etc. are denim washes (jeans only), hence wash -> bleu."
+}

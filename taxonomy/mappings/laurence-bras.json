@@ -1,0 +1,3 @@
+{
+  "_doc": "Laurence Bras added to shops.py 2026-12-04 (ported from feat/add-brands-fix-country-markets). No product_type dictionary yet: categories currently come entirely from the garment keywords of the title (taxonomy/category_keywords.json). Needs a real mapping built from this brand's actual product_type values (T7 process: propose + human validation) before relying on it for KPIs."
+}

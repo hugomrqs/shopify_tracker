@@ -1,0 +1,54 @@
+{
+  "_doc": "Soeur titles are '<TYPE> <MODEL> <COLOR>' and handles end with a SKU '<3-letter category><4 digits><model><season><3-letter color code><2 digits>' (e.g. 'escarpins-thea-marron-cha0363thea25wmar88'). The color is the title text after the model word; the SKU color code is a reliable family hint for house shade names the vocabulary doesn't know (FIGUE, AMANDE...).",
+  "rules": [
+    {
+      "type": "title_after_handle_match",
+      "pattern": "-[a-z]{3}\\d{4}(?P<word>[a-z]+?)\\d*[a-z]?[a-z]{3}\\d{2}$",
+      "max_words": 4
+    },
+    {
+      "type": "title_words",
+      "position": "suffix"
+    },
+    {
+      "type": "tag_prefix",
+      "prefix": "couleur_"
+    }
+  ],
+  "family_rules": [
+    {
+      "type": "handle_code",
+      "pattern": "-[a-z]{3}\\d{4}[a-z]+?\\d*[a-z]?(?P<code>[a-z]{3})\\d{2}$",
+      "codes": {
+        "mar": "marron",
+        "noi": "noir",
+        "gri": "gris",
+        "ecr": "écru",
+        "bei": "beige",
+        "ble": "bleu",
+        "ver": "vert",
+        "bla": "blanc",
+        "kak": "kaki",
+        "nav": "navy",
+        "mul": "multicolore",
+        "jau": "jaune",
+        "ros": "rose",
+        "gol": "doré",
+        "arg": "argenté",
+        "jea": "denim",
+        "vio": "violet",
+        "rou": "rouge",
+        "ant": "anthracite",
+        "ebe": "ébène",
+        "nat": "naturel",
+        "bro": "bronze",
+        "bor": "bordeaux",
+        "aci": "acier",
+        "ora": "orange"
+      }
+    }
+  ],
+  "extra_words": {
+    "brut": "bleu"
+  }
+}

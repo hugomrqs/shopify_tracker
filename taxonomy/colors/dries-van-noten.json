@@ -1,0 +1,8 @@
+{
+  "_doc": "Colors only in the Color option; titles never contain the color. 'DESSIN A/B/C' are the house print names.",
+  "keep_title_as_name": true,
+  "extra_words": {
+    "dessin": "multicolore"
+  },
+  "coverage_note": "Products without color are the beauty/fragrance line (perfumes, samples, refills, soaps, lotions, lipsticks — colorless or scent-named: 'Velvet Violet', 'Orange Smoke') and editorial pages published as products ('Photography', 'INSTALLATION', 'MEN AUTUMN WINTER 2025-26'). Every fashion product has a Color option."
+}

@@ -1,0 +1,84 @@
+{
+  "_title_language": "en",
+  "Tops": {
+    "generic": true,
+    "default": {
+      "fn4": "TSH",
+      "fn5": "TOP"
+    }
+  },
+  "Bottoms": {
+    "generic": true
+  },
+  "Dresses": {
+    "fn4": "ROB"
+  },
+  "Outerwear": {
+    "generic": true,
+    "default": {
+      "fn4": "VES"
+    }
+  },
+  "Soft Accessories": {
+    "generic": true
+  },
+  "Bags": {
+    "generic": true,
+    "default": {
+      "fn4": "SEM"
+    }
+  },
+  "Eyewear": {
+    "fn4": "AUT",
+    "fn5": "LUN"
+  },
+  "Sweaters & Cardigans": {
+    "generic": true,
+    "default": {
+      "fn4": "PUL"
+    }
+  },
+  "Skirts": {
+    "fn4": "JUP"
+  },
+  "Swimwear": {
+    "out_of_scope": true
+  },
+  "Shoes": {
+    "generic": true,
+    "default": {
+      "fn4": "CHA"
+    }
+  },
+  "Small Leather Goods": {
+    "fn4": "SEM",
+    "fn5": "PMA"
+  },
+  "Lifestyle": {
+    "out_of_scope": true
+  },
+  "Jackets": {
+    "generic": true,
+    "default": {
+      "fn4": "VES"
+    }
+  },
+  "Midi skirts": {
+    "fn4": "JUP"
+  },
+  "SWEATERS & CARDIGANS": {
+    "generic": true,
+    "default": {
+      "fn4": "PUL"
+    }
+  },
+  "": {
+    "generic": true
+  },
+  "Jumpsuits": {
+    "fn4": "COM"
+  },
+  "BOTTOMS": {
+    "generic": true
+  }
+}

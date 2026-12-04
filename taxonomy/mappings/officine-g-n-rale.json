@@ -1,0 +1,141 @@
+{
+  "_title_language": "fr",
+  "": {
+    "generic": true
+  },
+  "JEAN": {
+    "fn4": "JEA"
+  },
+  "ACCESSOIRES": {
+    "generic": true
+  },
+  "MAILLE": {
+    "generic": true,
+    "default": {
+      "fn4": "PUL"
+    }
+  },
+  "KNITWEAR": {
+    "generic": true,
+    "default": {
+      "fn4": "PUL"
+    }
+  },
+  "TEE-SHIRT": {
+    "generic": true,
+    "default": {
+      "fn4": "TSH"
+    }
+  },
+  "TAILORING PTS": {
+    "fn4": "PAN"
+  },
+  "CHEMISE": {
+    "fn4": "CHE"
+  },
+  "SWEATSHIRT": {
+    "generic": true,
+    "default": {
+      "fn4": "SWE"
+    }
+  },
+  "CHINO": {
+    "fn4": "PAN"
+  },
+  "OVERSHIRT": {
+    "fn4": "CHE"
+  },
+  "TAILORING JKT": {
+    "fn4": "VES",
+    "fn5": "VFO"
+  },
+  "TEE SHIRT": {
+    "generic": true,
+    "default": {
+      "fn4": "TSH"
+    }
+  },
+  "SHIRT": {
+    "fn4": "CHE"
+  },
+  "SWIMWEAR": {
+    "out_of_scope": true
+  },
+  "OUTERWEAR": {
+    "generic": true,
+    "default": {
+      "fn4": "MAN"
+    }
+  },
+  "COAT": {
+    "fn4": "MAN"
+  },
+  "MAROQUINERIE": {
+    "generic": true,
+    "default": {
+      "fn4": "SEM"
+    }
+  },
+  "UNDERWEAR": {
+    "out_of_scope": true
+  },
+  "TAILORING": {
+    "generic": true
+  },
+  "LEATHER": {
+    "generic": true
+  },
+  "CHAUSSURES": {
+    "generic": true,
+    "default": {
+      "fn4": "CHA"
+    }
+  },
+  "SURCHEMISE": {
+    "fn4": "CHE"
+  },
+  "KNITWEAR LS": {
+    "generic": true,
+    "default": {
+      "fn4": "PUL"
+    }
+  },
+  "SKIRT": {
+    "fn4": "JUP"
+  },
+  "SUNGLASSES": {
+    "fn4": "AUT",
+    "fn5": "LUN"
+  },
+  "SHOES": {
+    "generic": true,
+    "default": {
+      "fn4": "CHA"
+    }
+  },
+  "MANTEAU": {
+    "fn4": "MAN"
+  },
+  "ROBE": {
+    "fn4": "ROB"
+  },
+  "5PKT": {
+    "fn4": "JEA"
+  },
+  "TOP": {
+    "fn4": "TSH",
+    "fn5": "TOP"
+  },
+  "DRESS": {
+    "fn4": "ROB"
+  },
+  "ACCESSORIES": {
+    "generic": true
+  },
+  "CUIR": {
+    "generic": true
+  },
+  "DECORATION": {
+    "out_of_scope": true
+  }
+}

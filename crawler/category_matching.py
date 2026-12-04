@@ -15,10 +15,15 @@ Ported from fashion_crawler/fashion_crawler/utils/category_matching.py,
 adapted from Scrapy's `raw_category` breadcrumb trail to Shopify's flat
 `product_type` field (see normalize_categories.py for why).
 """
+import json
 import unicodedata
 from difflib import SequenceMatcher
+from functools import lru_cache
+from pathlib import Path
 
 from crawler.taxonomy import load_fn4, load_fn5
+
+KEYWORDS_PATH = Path(__file__).resolve().parent.parent / "taxonomy" / "category_keywords.json"
 
 HIGH_CONFIDENCE_THRESHOLD = 0.90
 LOW_CONFIDENCE_FLOOR = 0.55
@@ -37,6 +42,11 @@ _OUT_OF_SCOPE_NAME_KEYWORDS = (
 )
 
 
+# NOTE (T7): these gaps are now only reached when no explicit rule applies
+# — taxonomy/category_keywords.json runs first and proposes a home for
+# several of them (tops/bodies -> TSH/TOP, gilet -> CAR, bermuda -> SHO,
+# socks -> AUT/CHS, swimwear/lingerie -> out_of_scope), pending business
+# validation.
 # Garment/accessory types with NO corresponding FN4 family at all (real
 # gaps in this taxonomy, confirmed by manual review — see fashion_crawler's
 # project notes, ported verbatim). Guessing at these just produces noise
@@ -116,6 +126,21 @@ _STOPWORDS = {"ET", "DE", "DU", "DES", "LA", "LE", "LES", "A"}
 _EXCLUDED_FN4 = {"PAP"}
 
 
+@lru_cache(maxsize=None)
+def _keyword_data() -> dict:
+    with open(KEYWORDS_PATH, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def _fallback_excluded() -> tuple[set, set]:
+    """FN4/FN5 codes the fuzzy fallback must never propose: _EXCLUDED_FN4
+    plus taxonomy/category_keywords.json `fallback_excluded_fn4/fn5`
+    (packaging, store and printed-matter codes — 'Soie & Amber' used to land
+    on PAPIER DE SOIE, sale candles on CARTE POSTALE...)."""
+    data = _keyword_data()
+    return _EXCLUDED_FN4 | set(data.get("fallback_excluded_fn4", [])), set(data.get("fallback_excluded_fn5", []))
+
+
 def _normalize(text):
     text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
     text = "".join(c if c.isalnum() else " " for c in text)
@@ -133,6 +158,7 @@ def _label_candidates():
     see the "Carte cadeau" bug this fixed in fashion_crawler)."""
     fn4 = load_fn4()
     fn5 = load_fn5()
+    excluded_fn4, excluded_fn5 = _fallback_excluded()
 
     def expand(label, fn4_code, fn5_code):
         normalized = _normalize(label)
@@ -144,12 +170,12 @@ def _label_candidates():
                     yield word, fn4_code, fn5_code, False
 
     for code, label in fn4.items():
-        if code in _EXCLUDED_FN4:
+        if code in excluded_fn4:
             continue
         yield from expand(label, code, None)
     for code, label in fn5.items():
         parent = _FN5_TO_FN4_PARENT.get(code)
-        if parent:
+        if parent and parent not in excluded_fn4 and code not in excluded_fn5:
             yield from expand(label, parent, code)
 
 
@@ -200,3 +226,117 @@ def guess_category_from_name(name):
     if best[2] < LOW_CONFIDENCE_FLOOR:
         return None, None, 0.0
     return best[0], best[1], best[2]
+
+
+# --------------------------------------------------------------------------
+# Keyword matching on the title (taxonomy/category_keywords.json)
+# --------------------------------------------------------------------------
+#
+# Exact garment words, FR and EN, looked up anywhere in the title — unlike
+# the fuzzy matcher above, which only compares the first words to French
+# FN4/FN5 labels and so can't read "Doyer Pleated Trousers" or "Val Top in
+# Black Cotton". A keyword hit is an explicit rule written in data, so it is
+# trusted like a dictionary entry ("mapped_from_name", confidence 1.0).
+
+
+@lru_cache(maxsize=None)
+def _keyword_index() -> tuple[dict, int]:
+    """{normalized phrase tuple: {lang: target}}, longest phrase length.
+    target = {"fn4", "fn5"} or {"out_of_scope": True}; lang in fr/en."""
+    index: dict = {}
+    for entry in _keyword_data()["keywords"]:
+        target = {k: v for k, v in entry.items() if k in ("fn4", "fn5", "out_of_scope")}
+        for lang, langs in (("fr", ("fr",)), ("en", ("en",)), ("any", ("fr", "en"))):
+            for word in entry.get(lang, []):
+                key = tuple(_normalize(word).split())
+                for one in langs:
+                    index.setdefault(key, {})[one] = target
+    return index, max(len(k) for k in index)
+
+
+def _lookup(index, words):
+    """Target map of a word tuple, tolerating a trailing plural S/X."""
+    hit = index.get(words)
+    if hit is None and words and len(words[-1]) > 3 and words[-1][-1] in "SX":
+        hit = index.get(words[:-1] + (words[-1][:-1],))
+    return hit
+
+
+def _keyword_text(title: str, language: str | None, cut: bool = True) -> str:
+    data = _keyword_data()
+    text = title
+    # Drop the color tail ("Kent Shirt - Black", "GUS JEAN | AMETHYST"),
+    # keeping every segment but the last (Nanushka "Jasim - Lace polo shirt - Creme").
+    # Without `cut` (second pass), the whole title is searched: sometimes the
+    # tail *is* the type ("Les Carrées - Lunettes de soleil").
+    for marker in data["cut_markers"] if cut else ():
+        if marker in text:
+            text = text.rsplit(marker, 1)[0]
+    words = _normalize(text).split()
+    if cut and language != "fr":
+        # English qualifiers after the garment: "Val Top in Black Cotton",
+        # "Wide Leg Pants With Leather Belt", "KHAITE x Oliver Peoples".
+        cut = {w.upper() for w in data.get("en_cut_words", [])}
+        for i, w in enumerate(words[1:], start=1):
+            if w in cut:
+                words = words[:i]
+                break
+    text = " " + " ".join(words) + " "
+    for phrase in sorted(data["ignore_phrases"], key=len, reverse=True):
+        text = text.replace(" " + _normalize(phrase) + " ", " ")
+    return text
+
+
+def guess_category_from_keywords(title, language=None):
+    """(target, keyword) from explicit garment words in the title, or None.
+
+    Phrases are matched longest first ("biker jacket" before "jacket").
+    French titles lead with the garment, English ones end with it: the first
+    match wins in French, the last in English. `language` (brand setting)
+    forces it; otherwise it's detected from the matched words.
+    """
+    if not title:
+        return None
+    return _keyword_match(_keyword_text(title, language), title, language) or _keyword_match(
+        _keyword_text(title, language, cut=False), title, language
+    )
+
+
+def _keyword_match(text, title, language):
+    """Keyword decision on already-cut text (see guess_category_from_keywords)."""
+    index, longest = _keyword_index()
+    fr_words = {_normalize(w) for w in _keyword_data().get("fr_function_words", [])}
+    words = text.split()
+    matches = []  # (position, keyword, {lang: target})
+    i = 0
+    while i < len(words):
+        for n in range(min(longest, len(words) - i), 0, -1):
+            hit = _lookup(index, tuple(words[i : i + n]))
+            if hit:
+                matches.append((i, " ".join(words[i : i + n]), hit))
+                i += n
+                break
+        else:
+            i += 1
+    if not matches:
+        return None
+    if language not in ("fr", "en"):
+        fr_only = sum(1 for _, _, hit in matches if set(hit) == {"fr"})
+        en_only = sum(1 for _, _, hit in matches if set(hit) == {"en"})
+        if fr_only != en_only:
+            language = "fr" if fr_only > en_only else "en"
+        else:
+            language = "fr" if fr_words & set(_normalize(title).split()) else "en"
+    candidates = [(pos, kw, hit[language]) for pos, kw, hit in matches if language in hit]
+    if not candidates:
+        candidates = [(pos, kw, next(iter(hit.values()))) for pos, kw, hit in matches]
+    pos, keyword, target = candidates[0] if language == "fr" else candidates[-1]
+    return target, keyword
+
+
+def compatible_fn4(a: str | None, b: str | None) -> bool:
+    """True when two *different* FN4 codes belong to the same shelf family
+    (taxonomy/category_keywords.json `compatible_fn4_groups`)."""
+    if not a or not b or a == b:
+        return False
+    return any(a in group and b in group for group in _keyword_data().get("compatible_fn4_groups", []))

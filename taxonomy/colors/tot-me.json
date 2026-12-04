@@ -1,0 +1,12 @@
+{
+  "rules": [
+    {
+      "type": "tag_prefix",
+      "prefix": "color:"
+    },
+    {
+      "type": "handle_words",
+      "position": "suffix"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "_title_language": "fr",
+  "Tee-shirt": {
+    "generic": true,
+    "default": {
+      "fn4": "TSH"
+    }
+  },
+  "Robe": {
+    "fn4": "ROB"
+  },
+  "Pantalon": {
+    "fn4": "PAN"
+  },
+  "Maille": {
+    "generic": true,
+    "default": {
+      "fn4": "PUL"
+    }
+  },
+  "Chaussures": {
+    "generic": true,
+    "default": {
+      "fn4": "CHA"
+    }
+  },
+  "Chemise": {
+    "generic": true,
+    "default": {
+      "fn4": "CHE"
+    }
+  },
+  "Outerwear": {
+    "generic": true,
+    "default": {
+      "fn4": "VES"
+    }
+  },
+  "Jeans": {
+    "fn4": "JEA"
+  },
+  "Short & Jupe": {
+    "generic": true
+  },
+  "Jupe": {
+    "fn4": "JUP"
+  },
+  "Cuir": {
+    "generic": true
+  },
+  "All": {
+    "generic": true
+  }
+}

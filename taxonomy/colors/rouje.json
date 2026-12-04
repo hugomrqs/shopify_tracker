@@ -1,0 +1,15 @@
+{
+  "rules": [
+    {
+      "type": "tag_prefix",
+      "prefix": "couleurY2_"
+    }
+  ],
+  "extra_words": {
+    "indigooriginal": "bleu",
+    "indigodoublestone": "bleu",
+    "grisclairchine": "gris",
+    "beigechine": "ecru_beige"
+  },
+  "_doc": "Colors come from the Couleur option; products without it (accessories) carry a 'couleurY2_<color>' tag. Some option values glue words together ('UNI INDIGOORIGINAL', 'UNI BEIGECHINE'): extra_words maps those to their family."
+}

@@ -1,0 +1,25 @@
+{
+  "rules": [
+    {
+      "type": "handle_minus_title",
+      "ignore_words": ["leather", "calf", "semi", "patent", "grain", "suede", "nubuck", "croco", "embossed", "satin", "nappa", "shearling", "canvas", "raffia", "banner", "lamb", "stretch", "washed", "ltr", "hair", "calfskin", "lambskin", "goatskin", "creased", "glossy", "metallic", "mesh", "knit", "mini", "bag"]
+    },
+    {
+      "type": "title_words",
+      "position": "suffix"
+    }
+  ],
+  "family_rules": [
+    {
+      "type": "tag_prefix",
+      "prefix": "color-family "
+    }
+  ],
+  "extra_words": {
+    "ristretto": "marron",
+    "burrata": "ecru_beige",
+    "limewash": "blanc",
+    "mangrove": "vert"
+  },
+  "coverage_note": "All products without color are product_type 'BANNER' ('Carre 89 Black Banner'): merchandising tiles published as products, with no SKU. Deliberately not given a color even when the title names one. Every real product (handbags, shoes, RTW) has one."
+}

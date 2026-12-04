@@ -1,0 +1,8 @@
+{
+  "rules": [
+    {
+      "type": "handle_words",
+      "position": "suffix"
+    }
+  ]
+}

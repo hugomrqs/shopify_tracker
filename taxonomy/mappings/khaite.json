@@ -1,0 +1,67 @@
+{
+  "_title_language": "en",
+  "Handbags": {
+    "generic": true,
+    "default": {
+      "fn4": "SEM"
+    }
+  },
+  "Shoes": {
+    "generic": true,
+    "default": {
+      "fn4": "CHA"
+    }
+  },
+  "Accessories": {
+    "generic": true
+  },
+  "Knitwear": {
+    "generic": true,
+    "default": {
+      "fn4": "PUL"
+    }
+  },
+  "Shirts & Tops": {
+    "generic": true,
+    "default": {
+      "fn4": "TSH",
+      "fn5": "TOP"
+    }
+  },
+  "Jackets": {
+    "generic": true,
+    "default": {
+      "fn4": "VES"
+    }
+  },
+  "Dresses": {
+    "fn4": "ROB"
+  },
+  "Denim": {
+    "generic": true,
+    "default": {
+      "fn4": "JEA"
+    }
+  },
+  "Skirts": {
+    "fn4": "JUP"
+  },
+  "Pants": {
+    "fn4": "PAN"
+  },
+  "T-Shirts & Tanks": {
+    "generic": true,
+    "default": {
+      "fn4": "TSH"
+    }
+  },
+  "Outerwear & Coats": {
+    "generic": true,
+    "default": {
+      "fn4": "MAN"
+    }
+  },
+  "Belts": {
+    "fn4": "CEI"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "_title_language": "fr",
+  "Handbags": {
+    "generic": true,
+    "default": {
+      "fn4": "SEM"
+    }
+  },
+  "Jewellery": {
+    "generic": true,
+    "default": {
+      "fn4": "BIJ"
+    }
+  },
+  "Wallets & Money Clips": {
+    "generic": true,
+    "default": {
+      "fn4": "SEM",
+      "fn5": "PMA"
+    }
+  },
+  "Accessoires": {
+    "generic": true
+  },
+  "Fleurs": {
+    "out_of_scope": true
+  },
+  "Papeterie": {
+    "out_of_scope": true
+  },
+  "Jinya Zhao": {
+    "out_of_scope": true
+  },
+  "Magazine": {
+    "out_of_scope": true
+  }
+}

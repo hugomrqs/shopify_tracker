@@ -1,25 +1,198 @@
 {
-  "Jeans": {"fn4": "JEA"},
-  "Bijoux": {"fn4": "BIJ"},
-  "Robes": {"fn4": "ROB"},
-  "Chaussures": {"fn4": "CHA"},
-  "Jupes": {"fn4": "JUP"},
-  "Sacs & paniers": {"fn4": "SEM"},
-  "Accessoires": {"fn4": "AUT"},
-  "Petite maroquinerie": {"fn4": "SEM", "fn5": "PMA"},
-  "Cartes cadeaux": {"fn4": "KDO"},
-
-  "Teint": {"out_of_scope": true},
-  "Yeux": {"out_of_scope": true},
-  "Lèvres": {"out_of_scope": true},
-  "Soin": {"out_of_scope": true},
-  "Le Soin cheveux": {"out_of_scope": true},
-  "Le Soin visage": {"out_of_scope": true},
-  "Les rouges à lèvres": {"out_of_scope": true},
-  "Les palettes lèvres": {"out_of_scope": true},
-  "Les baumes à lèvres": {"out_of_scope": true},
-  "Les velours": {"out_of_scope": true},
-  "Les coffrets maquillage": {"out_of_scope": true},
-  "Beauté": {"out_of_scope": true},
-  "Coffrets": {"out_of_scope": true}
+  "_title_language": "fr",
+  "Tops": {
+    "generic": true,
+    "default": {
+      "fn4": "TSH",
+      "fn5": "TOP"
+    }
+  },
+  "Dresses": {
+    "fn4": "ROB"
+  },
+  "Accessories": {
+    "generic": true
+  },
+  "Shoes": {
+    "generic": true,
+    "default": {
+      "fn4": "CHA"
+    }
+  },
+  "Knits": {
+    "generic": true,
+    "default": {
+      "fn4": "PUL"
+    }
+  },
+  "Bags": {
+    "generic": true,
+    "default": {
+      "fn4": "SEM"
+    }
+  },
+  "Skirts": {
+    "fn4": "JUP"
+  },
+  "Pants": {
+    "generic": true
+  },
+  "Coats & Jackets": {
+    "generic": true,
+    "default": {
+      "fn4": "VES"
+    }
+  },
+  "Bundles": {
+    "out_of_scope": true
+  },
+  "Lèvres": {
+    "out_of_scope": true
+  },
+  "Swimwear": {
+    "out_of_scope": true
+  },
+  "Bodysuits": {
+    "fn4": "TSH",
+    "fn5": "TOP"
+  },
+  "Lifestyle": {
+    "out_of_scope": true
+  },
+  "Bijoux": {
+    "fn4": "BIJ"
+  },
+  "Chaussures": {
+    "fn4": "CHA"
+  },
+  "Lingerie": {
+    "out_of_scope": true
+  },
+  "Pouches & Vanity Bags": {
+    "fn4": "SEM"
+  },
+  "jeans": {
+    "fn4": "JEA"
+  },
+  "Affronter": {
+    "out_of_scope": true
+  },
+  "Sets": {
+    "out_of_scope": true
+  },
+  "Coffrets": {
+    "out_of_scope": true
+  },
+  "Accessoires": {
+    "fn4": "AUT"
+  },
+  "Makeup Palettes": {
+    "out_of_scope": true
+  },
+  "Lips": {
+    "out_of_scope": true
+  },
+  "Soins de la peau": {
+    "out_of_scope": true
+  },
+  "Jewelry": {
+    "generic": true,
+    "default": {
+      "fn4": "BIJ"
+    }
+  },
+  "Face": {
+    "out_of_scope": true
+  },
+  "Yeux": {
+    "out_of_scope": true
+  },
+  "Jupes": {
+    "fn4": "JUP"
+  },
+  "Soin des cheveux": {
+    "out_of_scope": true
+  },
+  "Sacs": {
+    "fn4": "SEM"
+  },
+  "Manteaux et vestes": {
+    "generic": true,
+    "default": {
+      "fn4": "VES"
+    }
+  },
+  "Eyes": {
+    "out_of_scope": true
+  },
+  "Cosmetic Accessories": {
+    "out_of_scope": true
+  },
+  "Shorts": {
+    "fn4": "SHO"
+  },
+  "Soins des cheveux": {
+    "out_of_scope": true
+  },
+  "Mode de vie": {
+    "out_of_scope": true
+  },
+  "Décoration": {
+    "out_of_scope": true
+  },
+  "Robes": {
+    "fn4": "ROB"
+  },
+  "Soins des lèvres": {
+    "out_of_scope": true
+  },
+  "Accessoires Cosmétiques plongeurs": {
+    "out_of_scope": true
+  },
+  "Tote Bags": {
+    "fn4": "SEM"
+  },
+  "Jeans": {
+    "fn4": "JEA"
+  },
+  "Sacs & paniers": {
+    "fn4": "SEM"
+  },
+  "Petite maroquinerie": {
+    "fn4": "SEM",
+    "fn5": "PMA"
+  },
+  "Cartes cadeaux": {
+    "fn4": "KDO"
+  },
+  "Teint": {
+    "out_of_scope": true
+  },
+  "Soin": {
+    "out_of_scope": true
+  },
+  "Le Soin cheveux": {
+    "out_of_scope": true
+  },
+  "Le Soin visage": {
+    "out_of_scope": true
+  },
+  "Les rouges à lèvres": {
+    "out_of_scope": true
+  },
+  "Les palettes lèvres": {
+    "out_of_scope": true
+  },
+  "Les baumes à lèvres": {
+    "out_of_scope": true
+  },
+  "Les velours": {
+    "out_of_scope": true
+  },
+  "Les coffrets maquillage": {
+    "out_of_scope": true
+  },
+  "Beauté": {
+    "out_of_scope": true
+  }
 }

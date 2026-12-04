@@ -23,11 +23,12 @@ Data model:
 """
 
 import logging
-import re
 from datetime import datetime, timezone
-from urllib.parse import urlparse
+from urllib.parse import parse_qsl, urlparse
 
 from google.cloud import firestore
+
+from crawler.slugs import slugify as _slugify
 
 logger = logging.getLogger(__name__)
 
@@ -36,16 +37,32 @@ def get_client(project_id: str | None = None) -> firestore.Client:
     return firestore.Client(project=project_id)
 
 
-def _slugify(value: str) -> str:
-    return re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-")
-
-
 def _market_key(base_url: str) -> str:
-    # Must include the path: some brands use the *same* host for every
-    # market (rouje.com, rouje.com/en-gb, rouje.com/en-ch) — keying on
-    # netloc alone collapses them all into one entry.
+    """Stable, Firestore-map-safe key identifying one market of a brand.
+
+    Must include the path: some brands use the *same* host for every
+    market (rouje.com, rouje.com/en-gb, rouje.com/en-ch) — keying on
+    netloc alone collapses them all into one entry.
+
+    Must also include the query string: query-param markets (Staud, Khaite,
+    Frankie Shop... `https://staud.clothing/?country=GB`, see
+    crawler/shops.py) share host *and* path with the home market, so
+    ignoring it made every market overwrite the same `markets` entry.
+
+    The query part is only appended when there is one, so keys of
+    query-less URLs are byte-for-byte what they were before (no rewrite of
+    existing `markets` entries for the other brands). Parameters are sorted
+    so `?country=GB&region=GB` and `?region=GB&country=GB` give the same key.
+    The "_" joining the two parts can't come out of `_slugify` (it only
+    emits [a-z0-9-]), so a query-derived key can never collide with a
+    path-derived one (`/country-gb` vs `?country=GB`).
+    """
     parsed = urlparse(base_url)
-    return _slugify(f"{parsed.netloc}{parsed.path}")
+    key = _slugify(f"{parsed.netloc}{parsed.path}")
+    params = sorted(parse_qsl(parsed.query, keep_blank_values=True))
+    if params:
+        key += "_" + _slugify("-".join(f"{k}-{v}" for k, v in params))
+    return key
 
 
 def _variant_summary(variants: list[dict]) -> list[dict]:

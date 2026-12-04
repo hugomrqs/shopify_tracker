@@ -1,0 +1,73 @@
+{
+  "_title_language": "en",
+  "CLOTHING": {
+    "generic": true
+  },
+  "KNITWEAR": {
+    "generic": true,
+    "default": {
+      "fn4": "PUL"
+    }
+  },
+  "BAGS": {
+    "generic": true,
+    "default": {
+      "fn4": "SEM"
+    }
+  },
+  "SHOES": {
+    "generic": true,
+    "default": {
+      "fn4": "CHA"
+    }
+  },
+  "JEWELRY": {
+    "generic": true,
+    "default": {
+      "fn4": "BIJ"
+    }
+  },
+  "MENS": {
+    "generic": true
+  },
+  "KIDS": {
+    "out_of_scope": true
+  },
+  "SWIM": {
+    "out_of_scope": true
+  },
+  "ACCESSORIES": {
+    "generic": true
+  },
+  "FRAGRANCE": {
+    "out_of_scope": true
+  },
+  "KIDS SHOES": {
+    "out_of_scope": true
+  },
+  "CANDLE": {
+    "out_of_scope": true
+  },
+  "HOME": {
+    "out_of_scope": true
+  },
+  "- None -": {
+    "generic": true
+  },
+  "Top": {
+    "fn4": "TSH",
+    "fn5": "TOP"
+  },
+  "OUTLET CLOTHING": {
+    "generic": true
+  },
+  "DRESS": {
+    "fn4": "ROB"
+  },
+  "Dress": {
+    "fn4": "ROB"
+  },
+  "HIGH HEEL": {
+    "fn4": "CHA"
+  }
+}

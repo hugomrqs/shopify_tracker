@@ -1,0 +1,7 @@
+{
+  "extra_words": {
+    "brut": "bleu",
+    "wash": "bleu"
+  },
+  "_doc": "Colors come from the Couleur option. 'BRUT' and 'WASH' are only used on denim (raw / washed denim), hence bleu."
+}

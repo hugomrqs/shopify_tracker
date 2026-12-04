@@ -21,6 +21,9 @@ SCHEDULE="${SCHEDULE:-0 6 * * *}"        # daily at 06:00
 SCHEDULER_SA="scheduler-${JOB_NAME}"
 RUNTIME_SA="runtime-${JOB_NAME}"
 
+# Build context = repo root, whatever the caller's working directory is.
+ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+
 echo "== Project =="
 if ! gcloud projects describe "$PROJECT_ID" >/dev/null 2>&1; then
   gcloud projects create "$PROJECT_ID"
@@ -48,7 +51,7 @@ gcloud artifacts repositories create "$REPO_NAME" \
 
 echo "== Build & push image =="
 IMAGE="${REGION}-docker.pkg.dev/${PROJECT_ID}/${REPO_NAME}/${JOB_NAME}:latest"
-gcloud builds submit --tag "$IMAGE" ..
+gcloud builds submit --tag "$IMAGE" "$ROOT_DIR"
 
 echo "== Runtime service account (Firestore write access) =="
 gcloud iam service-accounts create "$RUNTIME_SA" --display-name="Shopify tracker runtime" \
@@ -67,7 +70,7 @@ gcloud run jobs "$ACTION" "$JOB_NAME" \
   --service-account="$RUNTIME_SA_EMAIL" \
   --set-env-vars="GOOGLE_CLOUD_PROJECT=${PROJECT_ID}" \
   --max-retries=1 \
-  --task-timeout=1800
+  --task-timeout=3600
 
 echo "== Scheduler service account (permission to run the job) =="
 gcloud iam service-accounts create "$SCHEDULER_SA" --display-name="Shopify tracker scheduler" \

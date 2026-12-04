@@ -1,0 +1,3 @@
+{
+  "coverage_note": "All 377 products without color are product_type 'Look' ('Look 15 [F26 men]'): lookbook entries grouping several products, not sellable single-color items. Every real product has a Color option (100% of non-Look products). Suggest excluding product_type 'Look' from products_v2 altogether."
+}

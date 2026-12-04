@@ -2,6 +2,7 @@
 
 import logging
 import time
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 import requests
 
@@ -12,6 +13,19 @@ PAGE_LIMIT = 250
 MAX_PAGES = 200
 DELAY_SECONDS = 0.5
 TIMEOUT_SECONDS = 30
+
+
+def _products_json_url(base_url: str, page: int) -> str:
+    """Build {base_url}/products.json?page=...&limit=..., merging any query
+    string already present on base_url (e.g. "...?country=GB") instead of
+    naively concatenating, which would put /products.json after the "?" and
+    produce a URL that 404s or resolves to the storefront HTML, not JSON.
+    """
+    parts = urlsplit(base_url)
+    query = dict(parse_qsl(parts.query))
+    query.update({"page": page, "limit": PAGE_LIMIT})
+    path = parts.path.rstrip("/") + "/products.json"
+    return urlunsplit((parts.scheme, parts.netloc, path, urlencode(query), ""))
 
 
 def fetch_all_products(base_url: str) -> tuple[list[dict], str | None]:
@@ -30,8 +44,7 @@ def fetch_all_products(base_url: str) -> tuple[list[dict], str | None]:
 
     for page in range(1, MAX_PAGES + 1):
         resp = session.get(
-            f"{base_url}/products.json",
-            params={"page": page, "limit": PAGE_LIMIT},
+            _products_json_url(base_url, page),
             timeout=TIMEOUT_SECONDS,
         )
         resp.raise_for_status()

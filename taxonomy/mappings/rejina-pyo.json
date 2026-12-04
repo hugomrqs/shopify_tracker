@@ -1,0 +1,104 @@
+{
+  "_title_language": "en",
+  "Earrings": {
+    "fn4": "BIJ",
+    "fn5": "BOR"
+  },
+  "Shoes": {
+    "generic": true,
+    "default": {
+      "fn4": "CHA"
+    }
+  },
+  "Jackets": {
+    "generic": true,
+    "default": {
+      "fn4": "VES"
+    }
+  },
+  "Shirts": {
+    "generic": true,
+    "default": {
+      "fn4": "CHE"
+    }
+  },
+  "Skirts": {
+    "fn4": "JUP"
+  },
+  "Tops": {
+    "generic": true,
+    "default": {
+      "fn4": "TSH",
+      "fn5": "TOP"
+    }
+  },
+  "Trousers": {
+    "generic": true,
+    "default": {
+      "fn4": "PAN"
+    }
+  },
+  "Knitwear": {
+    "generic": true,
+    "default": {
+      "fn4": "PUL"
+    }
+  },
+  "Bags": {
+    "generic": true,
+    "default": {
+      "fn4": "SEM"
+    }
+  },
+  "Dresses": {
+    "fn4": "ROB"
+  },
+  "Necklaces": {
+    "fn4": "BIJ",
+    "fn5": "COL"
+  },
+  "Scarves": {
+    "fn4": "ECH"
+  },
+  "Homeware": {
+    "out_of_scope": true
+  },
+  "Hair Accessories": {
+    "fn4": "AUT",
+    "fn5": "PCH"
+  },
+  "Coats": {
+    "fn4": "MAN"
+  },
+  "Trenchcoats": {
+    "fn4": "MAN",
+    "fn5": "TRE"
+  },
+  "Rings": {
+    "fn4": "BIJ",
+    "fn5": "BAG"
+  },
+  "Hats": {
+    "fn4": "AUT",
+    "fn5": "CHA"
+  },
+  "Bracelets": {
+    "fn4": "BIJ",
+    "fn5": "BRA"
+  },
+  "Paintings": {
+    "out_of_scope": true
+  },
+  "BOOK": {
+    "out_of_scope": true
+  },
+  "KNITWEAR": {
+    "generic": true,
+    "default": {
+      "fn4": "PUL"
+    }
+  },
+  "Shorts": {
+    "fn4": "SHO"
+  }
+}

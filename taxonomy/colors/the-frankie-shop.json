@@ -1,0 +1,14 @@
+{
+  "rules": [
+    {
+      "type": "title_separator",
+      "separator": " - "
+    }
+  ],
+  "family_rules": [
+    {
+      "type": "tag_prefix",
+      "prefix": "color:"
+    }
+  ]
+}

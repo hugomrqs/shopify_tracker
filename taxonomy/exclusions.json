@@ -1,0 +1,25 @@
+{
+  "_doc": "Shopify 'products' that are not products (lookbooks, merchandising banners, editorial pages, services, gift cards, shipping insurance). They are never written to products_v2, only counted in the run summary. Category-level out-of-scope items (cosmetics, candles...) are NOT listed here: they are real products, handled by the categorization. `all` applies to every brand, `brands` is keyed by brand slug (crawler.slugs.slugify). product_types: exact match, case-insensitive; title_patterns: Python regexes, searched; empty_product_type: exclude products with no product_type at all.",
+  "all": {
+    "product_types": ["Gift Card", "Gift Cards", "giftcard", "Digital gift card", "Cartes cadeaux", "Cartes-cadeaux", "Carte cadeau", "Insurance", "GIFT WRAP"],
+    "title_patterns": ["(?i)^(e-|digital )?(gift ?cards?|cartes? cadeaux?)\\b", "(?i)\\b(la |e-)?carte cadeau\\b", "(?i)gift cards?$", "(?i)^shipping protection\\b"]
+  },
+  "brands": {
+    "isabel-marant": {
+      "product_types": ["Look"]
+    },
+    "by-far": {
+      "product_types": ["BANNER"]
+    },
+    "dries-van-noten": {
+      "product_types": ["Photography"],
+      "title_patterns": ["(?i)^(photograph(y|ie)|artworks?|details|the store|installations?|sculptures?)$", "(?i)^(men|women) (autumn|spring)[ -]"]
+    },
+    "tot-me": {
+      "empty_product_type": true
+    },
+    "soeur": {
+      "title_patterns": ["(?i)^(demande de retouche|achat de cadeaux|découvrir la nouvelle collection|tenues pour événements spéciaux)$"]
+    }
+  }
+}

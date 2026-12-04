@@ -1,0 +1,16 @@
+{
+  "rules": [
+    {
+      "type": "title_words",
+      "position": "suffix"
+    },
+    {
+      "type": "title_words",
+      "position": "any"
+    }
+  ],
+  "extra_words": {
+    "morgano": "marron"
+  },
+  "coverage_note": "Products without color: vintage homeware and art resold by the brand (lamps, chairs, mirrors, paintings, a book), the gift card, caps named after a slogan ('As She Is Cap'), and a handful of print names the vocabulary can't read as colors ('Oriente', 'Autumn Leaves', 'Iridescent')."
+}

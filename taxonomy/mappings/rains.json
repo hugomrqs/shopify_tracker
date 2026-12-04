@@ -1,0 +1,134 @@
+{
+  "_title_language": "en",
+  "Jacket": {
+    "generic": true,
+    "default": {
+      "fn4": "VES"
+    }
+  },
+  "Backpack": {
+    "fn4": "SEM"
+  },
+  "Pants": {
+    "fn4": "PAN"
+  },
+  "Long Sleeve": {
+    "generic": true,
+    "default": {
+      "fn4": "TSH"
+    }
+  },
+  "Wash Bag": {
+    "fn4": "SEM",
+    "fn5": "PMA"
+  },
+  "Boot": {
+    "fn4": "CHA",
+    "fn5": "BTE"
+  },
+  "Crossbody": {
+    "fn4": "SEM"
+  },
+  "Short Sleeve": {
+    "generic": true,
+    "default": {
+      "fn4": "TSH"
+    }
+  },
+  "Weekender": {
+    "fn4": "SEM"
+  },
+  "Headwear": {
+    "generic": true,
+    "default": {
+      "fn4": "AUT",
+      "fn5": "CHA"
+    }
+  },
+  "Spare part": {
+    "out_of_scope": true
+  },
+  "Objects": {
+    "out_of_scope": true
+  },
+  "Coffee Mugs": {
+    "out_of_scope": true
+  },
+  "Messenger": {
+    "fn4": "SEM"
+  },
+  "Tote": {
+    "fn4": "SEM"
+  },
+  "Plates": {
+    "out_of_scope": true
+  },
+  "Laptop Case": {
+    "fn4": "SEM"
+  },
+  "Cabin": {
+    "fn4": "SEM"
+  },
+  "Gloves & Mittens": {
+    "fn4": "AUT",
+    "fn5": "GAN"
+  },
+  "Shoe": {
+    "generic": true,
+    "default": {
+      "fn4": "CHA"
+    }
+  },
+  "Socks": {
+    "fn4": "AUT",
+    "fn5": "CHS"
+  },
+  "Skirts": {
+    "fn4": "JUP"
+  },
+  "Bum bag": {
+    "fn4": "SEM"
+  },
+  "Laptop bag": {
+    "fn4": "SEM"
+  },
+  "Duffel": {
+    "fn4": "SEM"
+  },
+  "Lunch Bag": {
+    "out_of_scope": true
+  },
+  "Picnic Blanket": {
+    "out_of_scope": true
+  },
+  "Bowls": {
+    "out_of_scope": true
+  },
+  "Strap": {
+    "fn4": "AUT"
+  },
+  "Neckwear": {
+    "fn4": "ECH"
+  },
+  "Suitcase": {
+    "fn4": "SEM"
+  },
+  "Shoulder Bag": {
+    "fn4": "SEM"
+  },
+  "Coolerbag": {
+    "out_of_scope": true
+  },
+  "Bottles": {
+    "out_of_scope": true
+  },
+  "Lunch Box": {
+    "out_of_scope": true
+  },
+  "Candles": {
+    "out_of_scope": true
+  },
+  "Travel Tag": {
+    "out_of_scope": true
+  }
+}

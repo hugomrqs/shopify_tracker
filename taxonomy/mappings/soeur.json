@@ -1,0 +1,120 @@
+{
+  "_title_language": "fr",
+  "Sacs": {
+    "fn4": "SEM"
+  },
+  "Chemises & Blouses": {
+    "generic": true,
+    "default": {
+      "fn4": "CHE"
+    }
+  },
+  "Pulls": {
+    "fn4": "PUL"
+  },
+  "Chaussures": {
+    "generic": true,
+    "default": {
+      "fn4": "CHA"
+    }
+  },
+  "Pantalons": {
+    "generic": true,
+    "default": {
+      "fn4": "PAN"
+    }
+  },
+  "Robes": {
+    "fn4": "ROB"
+  },
+  "Vestes": {
+    "generic": true,
+    "default": {
+      "fn4": "VES"
+    }
+  },
+  "Bijoux": {
+    "generic": true,
+    "default": {
+      "fn4": "BIJ"
+    }
+  },
+  "Tee-shirts": {
+    "generic": true,
+    "default": {
+      "fn4": "TSH"
+    }
+  },
+  "Manteaux": {
+    "generic": true,
+    "default": {
+      "fn4": "MAN"
+    }
+  },
+  "Jupes": {
+    "fn4": "JUP"
+  },
+  "Jeans": {
+    "fn4": "JEA"
+  },
+  "Foulards": {
+    "fn4": "ECH",
+    "fn5": "FOU"
+  },
+  "Livres": {
+    "out_of_scope": true
+  },
+  "Cardigans": {
+    "fn4": "CAR"
+  },
+  "Ceintures": {
+    "fn4": "CEI"
+  },
+  "Casquettes & Chapeaux": {
+    "generic": true,
+    "default": {
+      "fn4": "AUT",
+      "fn5": "CHA"
+    }
+  },
+  "Chaussettes": {
+    "fn4": "AUT",
+    "fn5": "CHS"
+  },
+  "Écharpes": {
+    "fn4": "ECH"
+  },
+  "Shorts": {
+    "generic": true
+  },
+  "Petite maroquinerie": {
+    "fn4": "SEM",
+    "fn5": "PMA"
+  },
+  "Objets": {
+    "out_of_scope": true
+  },
+  "Lunettes de soleil": {
+    "fn4": "AUT",
+    "fn5": "LUN"
+  },
+  "Consomables": {
+    "out_of_scope": true
+  },
+  "Maillots de bain": {
+    "out_of_scope": true
+  },
+  "Sweatshirts": {
+    "fn4": "SWE"
+  },
+  "Gants": {
+    "fn4": "AUT",
+    "fn5": "GAN"
+  },
+  "": {
+    "generic": true
+  },
+  "Vaisselle": {
+    "out_of_scope": true
+  }
+}

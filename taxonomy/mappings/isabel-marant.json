@@ -1,0 +1,113 @@
+{
+  "_tags": {
+    "cat_necklacebracelet:Necklace & Bracelet": {
+      "generic": true,
+      "default": {
+        "fn4": "BIJ"
+      }
+    },
+    "cat_boots:Boots": {
+      "generic": true,
+      "default": {
+        "fn4": "CHA",
+        "fn5": "BTE"
+      }
+    },
+    "cat_sandalsmules:Sandals & Mules": {
+      "generic": true,
+      "default": {
+        "fn4": "CHA"
+      }
+    },
+    "cat_crossbody:Crossbody Bags": {
+      "fn4": "SEM"
+    },
+    "cat_swimwear:Swimwear": {
+      "out_of_scope": true
+    },
+    "cat_scarvesgloves:Scarves & Gloves": {
+      "generic": true
+    },
+    "cat_denim:Denim": {
+      "generic": true,
+      "default": {
+        "fn4": "JEA"
+      }
+    },
+    "cat_knitwear:Knitwear": {
+      "generic": true,
+      "default": {
+        "fn4": "PUL"
+      }
+    },
+    "cat_jackets:Jackets": {
+      "generic": true,
+      "default": {
+        "fn4": "VES"
+      }
+    },
+    "cat_coats:Coats": {
+      "generic": true,
+      "default": {
+        "fn4": "MAN"
+      }
+    },
+    "cat_sweatshirts:Sweatshirts": {
+      "generic": true,
+      "default": {
+        "fn4": "SWE"
+      }
+    },
+    "cat_shirtsblouses:Shirts & Blouses": {
+      "generic": true,
+      "default": {
+        "fn4": "CHE"
+      }
+    },
+    "cat_tshirtswseatshirts:T-Shirts & Sweatshirts": {
+      "generic": true,
+      "default": {
+        "fn4": "TSH"
+      }
+    },
+    "cat_dressesskirts:Dresses & Skirts": {
+      "generic": true
+    },
+    "cat_pantsshorts:Pants & Shorts": {
+      "generic": true
+    },
+    "cat_coatsjackets:Coats & Jackets": {
+      "generic": true,
+      "default": {
+        "fn4": "VES"
+      }
+    },
+    "cat_shoes_woman:Women's shoes": {
+      "generic": true,
+      "default": {
+        "fn4": "CHA"
+      }
+    },
+    "cat_shoes_others:Shoes others": {
+      "generic": true,
+      "default": {
+        "fn4": "CHA"
+      }
+    },
+    "cat_accessories_others:Accessories others": {
+      "generic": true
+    },
+    "cat_accessories:Accessories": {
+      "generic": true
+    }
+  },
+  "Women": {
+    "generic": true
+  },
+  "Men": {
+    "generic": true
+  },
+  "": {
+    "generic": true
+  }
+}

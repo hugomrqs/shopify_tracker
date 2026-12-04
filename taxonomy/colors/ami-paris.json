@@ -1,0 +1,17 @@
+{
+  "rules": [
+    {
+      "type": "title_words",
+      "position": "any"
+    },
+    {
+      "type": "handle_words",
+      "position": "any"
+    },
+    {
+      "type": "title_words",
+      "position": "any",
+      "patterns": true
+    }
+  ]
+}

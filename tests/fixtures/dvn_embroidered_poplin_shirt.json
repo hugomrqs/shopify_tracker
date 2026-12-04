@@ -1,0 +1,412 @@
+{
+ "id": 16111143682426,
+ "title": "Embroidered cotton poplin shirt",
+ "handle": "262-010740-4314",
+ "product_type": "Tops & Blouses",
+ "tags": [
+  "20260716",
+  "3PL_DELICATE",
+  "[TAG]RUNWAY",
+  "ARTICLE_262-010740-4314-001",
+  "CHEERS BIS EMB",
+  "CNIN",
+  "collectionID_1",
+  "deluxe_sample",
+  "DVNAW26",
+  "DVNAW26WOMEN",
+  "DVNFASHION",
+  "DVNWOMEN",
+  "familyID_7",
+  "farfetch",
+  "FASHION",
+  "hasExoticsYNID_Yes",
+  "IN",
+  "IN_EXCLUDED",
+  "MODEL_262-010740",
+  "MODELSEARCHNAME1_CHEERS BIS EMB",
+  "MODELSEARCHNAME3_36",
+  "motherOfPearlsYNID_Yes",
+  "pc-fashion1",
+  "POWERLING_AW26_READY-TO-BE-TRANSLATED",
+  "POWERLING_DONE_FR",
+  "POWERLING_DONE_JP",
+  "POWERLING_DONE_NL",
+  "POWERLING_REQUEST_AW26_FR_20260716",
+  "POWERLING_REQUEST_AW26_JP_20260716",
+  "POWERLING_REQUEST_AW26_NL_20260716",
+  "Price_fashion",
+  "RTW",
+  "RUNWAY",
+  "SEASONID_262",
+  "TOPS AND BLOUSES",
+  "type-fashion",
+  "type_fashion",
+  "WEEK37",
+  "WEEK37.2",
+  "WOMEN"
+ ],
+ "options": [
+  {
+   "name": "Size",
+   "position": 1,
+   "values": [
+    "34",
+    "36",
+    "38",
+    "40",
+    "42",
+    "44"
+   ]
+  },
+  {
+   "name": "Color",
+   "position": 2,
+   "values": [
+    "WHITE",
+    "LIGHT BLUE"
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": 56903137132922,
+   "title": "34 / WHITE",
+   "option1": "34",
+   "option2": "WHITE",
+   "option3": null,
+   "sku": "1370457001660",
+   "price": "1095.00",
+   "compare_at_price": "1095.00",
+   "available": true,
+   "featured_image": {
+    "id": 84412423078266,
+    "src": "https://cdn.shopify.com/s/files/1/0589/7473/2484/files/262-010740-4314-001_0.jpg?v=1783065483",
+    "variant_ids": [
+     56903137132922,
+     56903137165690,
+     56903137198458,
+     56903137231226,
+     56903137263994,
+     56903137296762
+    ]
+   }
+  },
+  {
+   "id": 56903137165690,
+   "title": "36 / WHITE",
+   "option1": "36",
+   "option2": "WHITE",
+   "option3": null,
+   "sku": "1370457001677",
+   "price": "1095.00",
+   "compare_at_price": "1095.00",
+   "available": true,
+   "featured_image": {
+    "id": 84412423078266,
+    "src": "https://cdn.shopify.com/s/files/1/0589/7473/2484/files/262-010740-4314-001_0.jpg?v=1783065483",
+    "variant_ids": [
+     56903137132922,
+     56903137165690,
+     56903137198458,
+     56903137231226,
+     56903137263994,
+     56903137296762
+    ]
+   }
+  },
+  {
+   "id": 56903137198458,
+   "title": "38 / WHITE",
+   "option1": "38",
+   "option2": "WHITE",
+   "option3": null,
+   "sku": "1370457001684",
+   "price": "1095.00",
+   "compare_at_price": "1095.00",
+   "available": true,
+   "featured_image": {
+    "id": 84412423078266,
+    "src": "https://cdn.shopify.com/s/files/1/0589/7473/2484/files/262-010740-4314-001_0.jpg?v=1783065483",
+    "variant_ids": [
+     56903137132922,
+     56903137165690,
+     56903137198458,
+     56903137231226,
+     56903137263994,
+     56903137296762
+    ]
+   }
+  },
+  {
+   "id": 56903137231226,
+   "title": "40 / WHITE",
+   "option1": "40",
+   "option2": "WHITE",
+   "option3": null,
+   "sku": "1370457001691",
+   "price": "1095.00",
+   "compare_at_price": "1095.00",
+   "available": true,
+   "featured_image": {
+    "id": 84412423078266,
+    "src": "https://cdn.shopify.com/s/files/1/0589/7473/2484/files/262-010740-4314-001_0.jpg?v=1783065483",
+    "variant_ids": [
+     56903137132922,
+     56903137165690,
+     56903137198458,
+     56903137231226,
+     56903137263994,
+     56903137296762
+    ]
+   }
+  },
+  {
+   "id": 56903137263994,
+   "title": "42 / WHITE",
+   "option1": "42",
+   "option2": "WHITE",
+   "option3": null,
+   "sku": "1370457001707",
+   "price": "1095.00",
+   "compare_at_price": "1095.00",
+   "available": true,
+   "featured_image": {
+    "id": 84412423078266,
+    "src": "https://cdn.shopify.com/s/files/1/0589/7473/2484/files/262-010740-4314-001_0.jpg?v=1783065483",
+    "variant_ids": [
+     56903137132922,
+     56903137165690,
+     56903137198458,
+     56903137231226,
+     56903137263994,
+     56903137296762
+    ]
+   }
+  },
+  {
+   "id": 56903137296762,
+   "title": "44 / WHITE",
+   "option1": "44",
+   "option2": "WHITE",
+   "option3": null,
+   "sku": "1370457001714",
+   "price": "1095.00",
+   "compare_at_price": "1095.00",
+   "available": false,
+   "featured_image": {
+    "id": 84412423078266,
+    "src": "https://cdn.shopify.com/s/files/1/0589/7473/2484/files/262-010740-4314-001_0.jpg?v=1783065483",
+    "variant_ids": [
+     56903137132922,
+     56903137165690,
+     56903137198458,
+     56903137231226,
+     56903137263994,
+     56903137296762
+    ]
+   }
+  },
+  {
+   "id": 56903137329530,
+   "title": "34 / LIGHT BLUE",
+   "option1": "34",
+   "option2": "LIGHT BLUE",
+   "option3": null,
+   "sku": "1370457001905",
+   "price": "1095.00",
+   "compare_at_price": "1095.00",
+   "available": true,
+   "featured_image": {
+    "id": 84412423537018,
+    "src": "https://cdn.shopify.com/s/files/1/0589/7473/2484/files/262-010740-4314-514_0.jpg?v=1783065488",
+    "variant_ids": [
+     56903137329530,
+     56903137362298,
+     56903137395066,
+     56903137427834,
+     56903137460602,
+     56903137493370
+    ]
+   }
+  },
+  {
+   "id": 56903137362298,
+   "title": "36 / LIGHT BLUE",
+   "option1": "36",
+   "option2": "LIGHT BLUE",
+   "option3": null,
+   "sku": "1370457001912",
+   "price": "1095.00",
+   "compare_at_price": "1095.00",
+   "available": true,
+   "featured_image": {
+    "id": 84412423537018,
+    "src": "https://cdn.shopify.com/s/files/1/0589/7473/2484/files/262-010740-4314-514_0.jpg?v=1783065488",
+    "variant_ids": [
+     56903137329530,
+     56903137362298,
+     56903137395066,
+     56903137427834,
+     56903137460602,
+     56903137493370
+    ]
+   }
+  },
+  {
+   "id": 56903137395066,
+   "title": "38 / LIGHT BLUE",
+   "option1": "38",
+   "option2": "LIGHT BLUE",
+   "option3": null,
+   "sku": "1370457001929",
+   "price": "1095.00",
+   "compare_at_price": "1095.00",
+   "available": true,
+   "featured_image": {
+    "id": 84412423537018,
+    "src": "https://cdn.shopify.com/s/files/1/0589/7473/2484/files/262-010740-4314-514_0.jpg?v=1783065488",
+    "variant_ids": [
+     56903137329530,
+     56903137362298,
+     56903137395066,
+     56903137427834,
+     56903137460602,
+     56903137493370
+    ]
+   }
+  },
+  {
+   "id": 56903137427834,
+   "title": "40 / LIGHT BLUE",
+   "option1": "40",
+   "option2": "LIGHT BLUE",
+   "option3": null,
+   "sku": "1370457001936",
+   "price": "1095.00",
+   "compare_at_price": "1095.00",
+   "available": true,
+   "featured_image": {
+    "id": 84412423537018,
+    "src": "https://cdn.shopify.com/s/files/1/0589/7473/2484/files/262-010740-4314-514_0.jpg?v=1783065488",
+    "variant_ids": [
+     56903137329530,
+     56903137362298,
+     56903137395066,
+     56903137427834,
+     56903137460602,
+     56903137493370
+    ]
+   }
+  },
+  {
+   "id": 56903137460602,
+   "title": "42 / LIGHT BLUE",
+   "option1": "42",
+   "option2": "LIGHT BLUE",
+   "option3": null,
+   "sku": "1370457001943",
+   "price": "1095.00",
+   "compare_at_price": "1095.00",
+   "available": false,
+   "featured_image": {
+    "id": 84412423537018,
+    "src": "https://cdn.shopify.com/s/files/1/0589/7473/2484/files/262-010740-4314-514_0.jpg?v=1783065488",
+    "variant_ids": [
+     56903137329530,
+     56903137362298,
+     56903137395066,
+     56903137427834,
+     56903137460602,
+     56903137493370
+    ]
+   }
+  },
+  {
+   "id": 56903137493370,
+   "title": "44 / LIGHT BLUE",
+   "option1": "44",
+   "option2": "LIGHT BLUE",
+   "option3": null,
+   "sku": "1370457001950",
+   "price": "1095.00",
+   "compare_at_price": "1095.00",
+   "available": false,
+   "featured_image": {
+    "id": 84412423537018,
+    "src": "https://cdn.shopify.com/s/files/1/0589/7473/2484/files/262-010740-4314-514_0.jpg?v=1783065488",
+    "variant_ids": [
+     56903137329530,
+     56903137362298,
+     56903137395066,
+     56903137427834,
+     56903137460602,
+     56903137493370
+    ]
+   }
+  }
+ ],
+ "images": [
+  {
+   "id": 84412423078266,
+   "position": 1,
+   "src": "https://cdn.shopify.com/s/files/1/0589/7473/2484/files/262-010740-4314-001_0.jpg?v=1783065483",
+   "variant_ids": [
+    56903137132922,
+    56903137165690,
+    56903137198458,
+    56903137231226,
+    56903137263994,
+    56903137296762
+   ]
+  },
+  {
+   "id": 84412423111034,
+   "position": 2,
+   "src": "https://cdn.shopify.com/s/files/1/0589/7473/2484/files/262-010740-4314-001_1.jpg?v=1783065484",
+   "variant_ids": []
+  },
+  {
+   "id": 84412423143802,
+   "position": 3,
+   "src": "https://cdn.shopify.com/s/files/1/0589/7473/2484/files/262-010740-4314-001_2.jpg?v=1783065484",
+   "variant_ids": []
+  },
+  {
+   "id": 84412423176570,
+   "position": 4,
+   "src": "https://cdn.shopify.com/s/files/1/0589/7473/2484/files/262-010740-4314-001_3.jpg?v=1783065484",
+   "variant_ids": []
+  },
+  {
+   "id": 84412423537018,
+   "position": 5,
+   "src": "https://cdn.shopify.com/s/files/1/0589/7473/2484/files/262-010740-4314-514_0.jpg?v=1783065488",
+   "variant_ids": [
+    56903137329530,
+    56903137362298,
+    56903137395066,
+    56903137427834,
+    56903137460602,
+    56903137493370
+   ]
+  },
+  {
+   "id": 84412423569786,
+   "position": 6,
+   "src": "https://cdn.shopify.com/s/files/1/0589/7473/2484/files/262-010740-4314-514_1.jpg?v=1783065488",
+   "variant_ids": []
+  },
+  {
+   "id": 84412423602554,
+   "position": 7,
+   "src": "https://cdn.shopify.com/s/files/1/0589/7473/2484/files/262-010740-4314-514_2.jpg?v=1783065488",
+   "variant_ids": []
+  },
+  {
+   "id": 84412423635322,
+   "position": 8,
+   "src": "https://cdn.shopify.com/s/files/1/0589/7473/2484/files/262-010740-4314-514_3.jpg?v=1783065488",
+   "variant_ids": []
+  }
+ ]
+}
