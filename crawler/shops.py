@@ -16,8 +16,8 @@ mechanisms are in use, both verified with curl/python rather than guessed:
   /en-ch, /de-ch, /fr-ch) — same domain, same ids, currency switches per
   path.
 - query-param-based (Staud, Cult Gaia, Khaite, Musier Paris, By Far,
-  Officine Générale, Nanushka: ?country=GB / ?country=CH on the home
-  domain) — same domain, same ids, currency switches per query string.
+  Officine Générale: ?country=GB / ?country=CH on the home domain) —
+  same domain, same ids, currency switches per query string.
   Verified stateless (no cookie needed) and that it changes the price
   returned by /products.json itself, not just the rendered HTML.
 
@@ -52,9 +52,6 @@ Currency actually available per brand (checked, not assumed):
 - Rejina Pyo: home currency is GBP already (verified rate 1.0 vs GB), so
   there's no separate GBP market entry. No CHF available — forcing
   country=CH still serves EUR.
-- Nanushka: home currency is GBP already (verified rate 1.0 vs GB, unlike
-  FR/DE which serve EUR and HU which serves HUF), so no separate GBP
-  entry. CHF available via ?country=CH.
 - Rains: GBP available (uk.rains.com, subdomain); CHF available (/de-ch,
   same domain/ids).
 - Ami Paris: GBP available (/en-gb); CHF available (/fr-ch).
@@ -76,6 +73,17 @@ at — add more here if needed, no code change required elsewhere.
 Sessun (fr.sessun.com) was in the original candidate list but is NOT
 Shopify (404 on /products.json; cookies/headers show a custom CodeIgniter
 PHP backend) — excluded.
+
+Nanushka was tracked here (Shopify, GBP home currency, CHF via
+?country=CH) until 2026-12-04: both www.nanushka.com and the bare domain
+now 404 on /products.json, and the site's HTML now names "Starfield
+Technologies" as its generator — the brand has moved off Shopify entirely,
+so this endpoint-based approach can no longer reach it at all. Removed
+rather than left failing daily (it was triggering the "market(s) failed"
+alert every run with no fix available on our side), along with its now-
+orphaned `taxonomy/mappings/nanushka.json` and `taxonomy/colors/
+nanushka.json` (both recoverable from git history if a different adapter
+for its new platform is built later).
 """
 
 SHOPS = [
@@ -168,13 +176,6 @@ SHOPS = [
         "brand": "Rejina Pyo",
         "markets": [
             "https://rejinapyo.com",
-        ],
-    },
-    {
-        "brand": "Nanushka",
-        "markets": [
-            "https://www.nanushka.com",
-            "https://www.nanushka.com/?country=CH",
         ],
     },
     {

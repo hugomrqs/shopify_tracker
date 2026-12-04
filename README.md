@@ -18,10 +18,12 @@ risque de casser au moindre changement de thème.
 
 ## Sites suivis
 
-22 marques au total (liste à jour au 2026-12-04) : Rouje, Dries Van Noten,
+21 marques au total (liste à jour au 2026-12-04) : Rouje, Dries Van Noten,
 Soeur, A.P.C., Isabel Marant, Roseanna, Totême, Polène, The Frankie Shop,
-Staud, Cult Gaia, Rejina Pyo, Nanushka, Rains, Officine Générale, Ami Paris,
+Staud, Cult Gaia, Rejina Pyo, Rains, Officine Générale, Ami Paris,
 Khaite, Musier Paris, By Far, Lemaire, Margaux Lönnberg, Laurence Bras.
+(Nanushka a été retirée le 2026-12-04 : la marque a quitté Shopify, voir
+`crawler/shops.py`.)
 
 Liste définie dans [`crawler/shops.py`](crawler/shops.py), seule source de
 vérité (cette table n'était plus à jour depuis longtemps — vérifier
