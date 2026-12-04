@@ -18,16 +18,14 @@ risque de casser au moindre changement de thème.
 
 ## Sites suivis
 
-| Marque | Domaine |
-|---|---|
-| Rouje | rouje.com |
-| Dries Van Noten | driesvannoten.com |
-| Soeur | soeur.fr |
-| A.P.C. | apc.fr |
-| Isabel Marant | isabelmarant.com |
-| Roseanna | roseanna.fr |
+22 marques au total (liste à jour au 2026-12-04) : Rouje, Dries Van Noten,
+Soeur, A.P.C., Isabel Marant, Roseanna, Totême, Polène, The Frankie Shop,
+Staud, Cult Gaia, Rejina Pyo, Nanushka, Rains, Officine Générale, Ami Paris,
+Khaite, Musier Paris, By Far, Lemaire, Margaux Lönnberg, Laurence Bras.
 
-Liste définie dans [`crawler/shops.py`](crawler/shops.py). Chaque domaine a
+Liste définie dans [`crawler/shops.py`](crawler/shops.py), seule source de
+vérité (cette table n'était plus à jour depuis longtemps — vérifier
+`shops.py` directement plutôt que ce README en cas de doute). Chaque domaine a
 été vérifié en direct (`curl .../products.json`) — pas seulement supposé
 Shopify. Sessun avait été envisagé mais est en fait un backend PHP custom
 (404 sur `/products.json`) : exclu.
@@ -116,8 +114,15 @@ titre dans `taxonomy/category_keywords.json`, non-produits de
    maroquinerie"`) vers `{"fn4": "JEA"}` / `{"fn4": "SEM", "fn5": "PMA"}`,
    ou `{"out_of_scope": true}` (ex. le maquillage Rouje, hors périmètre).
    Seul niveau propre à chaque marque — c'est la source de vérité quand
-   elle existe. **Aujourd'hui seul `rouje.json` existe** ; les autres
-   marques crawlées n'ont pas encore de dictionnaire.
+   elle existe. **Un dictionnaire existe pour chacune des 22 marques**
+   (`taxonomy/mappings/`), mais 3 (Lemaire, Margaux Lönnberg, Laurence Bras,
+   ajoutées le 2026-12-04) ne sont encore que des placeholders sans vraies
+   règles — elles passent entièrement par le niveau 2 ci-dessous. Couverture
+   mesurée en direct le 2026-12-04 (`normalize_categories.py --dry-run`) :
+   la plupart des marques sont ≥ 90 % `mapped`/`mapped_from_name`, sauf
+   **The Frankie Shop (~81 %)** — 790 produits sur 4 474 ont un
+   `product_type` vide, à couvrir par mots-clés ou tags plutôt que par
+   dictionnaire.
 2. **Fallback flou sur le titre** (quand `product_type` est vide, absent
    du dictionnaire, ou trop générique, ex. `"Manteaux & Vestes"` qui
    mélange 2 familles FN4) : comparaison des 1 à 3 premiers mots du titre
